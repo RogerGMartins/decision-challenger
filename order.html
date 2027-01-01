@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-tufzS92KLVK73xNqOfl2TP+94gT8YQVfxPjKDCDUps4='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Check supplier quotes · Decision Challenger</title>
+<style>
+/* The report is a document. Use rules and typographic hierarchy for structure. */
+:root {
+  color-scheme: light;
+  --ink: #17191d;
+  --body: #252a30;
+  --soft: #545d68;
+  --paper: white;
+  --line: #d8dce2;
+  --edge: #9da5b0;
+  --link: #1a4d98;
+  --focus: #2755b2;
+  --gain: #315da5;
+  --loss: #ac5235;
+  --warm: #963f24;
+  --quiet: #f5f6f8;
+  --wash: #f0f4fa;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html {scrollbar-gutter:stable}
+body {margin:0;background:var(--paper);color:var(--body);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+a {color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover {text-decoration-thickness:2px}
+b,strong {font-weight:650;color:var(--ink)}
+small {color:var(--soft)}
+code,pre {font-family:var(--mono);font-size:.92em}
+pre {white-space:pre-wrap;overflow-wrap:anywhere}
+p {max-width:74ch;margin:7px 0 15px}
+li+li {margin-top:.4em}
+ul,ol {padding-left:1.25em}
+h1,h2,h3 {color:var(--ink);margin:0 0 12px;line-height:1.17;text-wrap:balance}
+h1,h2 {font-family:var(--serif);font-weight:400}
+h1 {font-size:clamp(35px,4.2vw,54px);letter-spacing:-.031em}
+h2 {font-size:clamp(27px,2.7vw,35px);letter-spacing:-.025em;margin:39px 0 11px}
+h3 {font-size:19px;letter-spacing:-.018em;font-weight:630;margin-top:1.4em;line-height:1.3}
+:focus-visible {outline:3px solid var(--focus);outline-offset:4px}
+.skip {position:absolute;top:0;left:16px;transform:translateY(-170%);background:white;padding:10px;z-index:2}
+.skip:focus {transform:translateY(0)}
+.wrap {width:min(1100px,calc(100% - 104px));margin:0 auto}
+.mast {border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.top,.tabs,.inline,.sectionhead,.controls,.pager,.flow,footer .wrap,.links,.primarynav {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top {min-height:68px;gap:clamp(18px,3.6vw,54px)}
+.brand {font:700 23px/1.18 var(--serif);letter-spacing:-.8px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.edition,.kicker,.label {font-size:14px;color:var(--soft);font-weight:500}
+.kicker {margin-bottom:14px}
+.practice {margin-left:auto;text-decoration:none;font-size:14px;font-weight:550}
+.practice:hover {text-decoration:underline}
+.primarynav {gap:clamp(15px,2.1vw,33px)}
+.primarynav a,.tabs a {padding:22px 0 20px;line-height:24px;border-bottom:2px solid transparent;color:var(--soft);text-decoration:none;font-size:15px;font-weight:500}
+.primarynav a[aria-current],.tabs a[aria-current],.primarynav a:hover,.tabs a:hover {color:var(--ink);border-bottom-color:var(--ink)}
+.tabs {gap:8px 25px;border-bottom:1px solid var(--line)}
+.tabs a {padding:12px 0 10px;font-size:14px}
+.chapter {padding:42px 0 72px;min-height:75vh}
+.lead {display:block;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.deck {font-size:clamp(18px,1.63vw,20px);line-height:1.52;max-width:74ch;color:#343940;margin:12px 0 18px}
+.inline {gap:8px 18px;color:var(--soft);font-size:14px}
+.hero-stat {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3px 22px;margin-top:24px;border-top:1px solid var(--line);padding-top:23px}
+.hero-stat .label,.hero-value {grid-column:1}
+.hero-value {font:400 clamp(34px,4.5vw,52px)/1.2 var(--serif);letter-spacing:-.025em;color:var(--link)}
+.hero-value span {font:500 16px var(--sans);letter-spacing:0}
+#bounds {grid-area:1/2;font-size:15px}
+#verdict {grid-area:2/2;font-weight:550}
+.rule {display:none}
+.positive {color:var(--link)}
+.negative,.hero-value.negative {color:var(--warm)}
+.sectionhead {margin:35px 0 14px;align-items:flex-end;justify-content:space-between}
+.sectionhead h2,.white h2 {margin:0 0 7px}
+.sectionhead p {margin:4px 0;color:var(--soft)}
+.controls {margin:22px 0;align-items:flex-end;gap:13px 18px}
+.controls>* {max-width:100%}
+button,select,input,textarea {border:1px solid var(--edge);border-radius:2px;background:var(--paper);color:var(--ink);font:inherit;max-width:100%;min-width:0}
+button,select,input {min-height:39px}
+button,select {cursor:pointer;padding:7px 12px}
+button {background:var(--ink);border-color:var(--ink);color:white;font-weight:550}
+button:hover {background:#36404c}
+button.quiet {background:white;color:var(--link);border-color:#9baec8}
+button.quiet:hover {background:var(--wash)}
+button:disabled {background:var(--quiet);border-color:var(--line);color:var(--soft);cursor:default}
+input {padding:7px 10px}
+label {font-size:14px;display:block;font-weight:550;color:var(--body);min-width:0}
+label select,label input {display:block;font-size:15px;font-weight:400;width:100%;margin-top:5px}
+input[type=range] {accent-color:var(--link);padding:0;min-height:24px;cursor:pointer}
+.wide {overflow-x:auto;max-width:100%;margin:0 0 15px}
+/* The outer two sheets scroll with the cells and hide the edge cues at each end. */
+@media screen {
+  .wide {
+    background:
+      linear-gradient(to right,var(--paper) 38%,transparent) left center/38px 100% no-repeat local,
+      linear-gradient(to left,var(--paper) 38%,transparent) right center/38px 100% no-repeat local,
+      linear-gradient(to right,#24395726,transparent) left center/12px 100% no-repeat scroll,
+      linear-gradient(to left,#24395726,transparent) right center/12px 100% no-repeat scroll;
+  }
+}
+table {width:100%;border-collapse:collapse;font-size:15px;text-align:left;line-height:1.4;border-top:1px solid #747b85;border-bottom:1px solid #949ba5}
+th,td {padding:11px 12px;border-bottom:1px solid #e2e5e9}
+th {font-weight:600;color:#3e4855;font-size:14px;vertical-align:bottom;border-bottom:1px solid var(--edge)}
+td {vertical-align:middle}
+td:first-child,th:first-child {padding-left:5px}
+td:last-child,th:last-child {padding-right:5px}
+td.num,th.num {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:last-child td {border-bottom:0}
+tbody tr:hover {background:var(--quiet)}
+tbody tr.focus {background:var(--wash)}
+caption {text-align:left;padding:0 0 10px;font-weight:600}
+.balance {min-width:720px}
+.balance td {padding-top:9px;padding-bottom:9px}
+.balance th.mid {text-align:center}
+.balance .rate {width:30%}
+.pairedbar {display:flex;gap:10px;align-items:center}
+.pairedbar .scale {background:#eff1f5;width:100%;height:10px;display:flex}
+.pairedbar.loss .scale {justify-content:flex-end}
+.pairedbar span {font:14px var(--sans);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.pairedbar.loss span {text-align:left;color:var(--warm)}
+.pairedbar.win span {color:var(--link)}
+.pairedbar .fill {background:var(--gain);height:100%}
+.pairedbar.loss .fill {background:var(--loss)}
+.notes,.split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:start}
+.notes,.fine,figcaption {font-size:14px;color:var(--soft);line-height:1.5}
+.notes p {margin-top:0}
+.white {border-block:1px solid var(--line);margin:30px 0;padding:26px 0}
+.steps {padding:0;margin:0;list-style:none;counter-reset:step}
+.steps li {counter-increment:step;position:relative;padding-left:30px;margin-bottom:14px}
+.steps li:last-child {margin-bottom:0}
+.steps li::before {content:counter(step) ".";position:absolute;left:0;color:var(--soft);font-weight:600}
+.steps span {display:block;font-size:15px;margin-top:3px}
+.criterion {display:flex;gap:10px;font-size:14px;margin-top:9px;align-items:baseline}
+.criterion strong {font-size:13px;color:var(--link);min-width:43px}
+.criterion strong.miss {color:var(--warm)}
+.modelgrid {display:grid;grid-template-columns:minmax(245px,30%) minmax(0,1fr);gap:36px;align-items:start}
+.inputs {padding:0 22px 0 0;border-right:1px solid var(--line)}
+.inputs label {font-size:15px;margin:0 0 13px}
+.inputs .readout {display:block;font-size:20px;color:var(--link);margin-top:5px}
+.outcome {font-size:18px;padding:0;margin:0 0 17px}
+.note {border-left:2px solid var(--edge);margin:18px 0 26px;padding:3px 19px;max-width:78ch;color:#3b424e}
+.pager {gap:12px;margin:15px 0 24px}
+.pager button {font-size:19px;padding:4px 13px}
+.flow {display:flex;gap:10px}
+.flow select {margin:0;width:auto}
+.question,.answer {border-top:1px solid #8b929b;padding:19px 0;overflow-wrap:anywhere}
+.question .option {border-top:1px solid var(--line);padding:11px 0;display:flex;gap:16px}
+.question .option b {font-family:var(--mono)}
+.cue,.proof {margin-top:16px;padding:14px 16px;background:var(--quiet)}
+.proof {background:var(--wash)}
+.pill {font-size:14px;white-space:nowrap;font-weight:600;color:var(--link)}
+.pill.bad {color:var(--warm)}
+.pill.neutral {color:var(--soft)}
+.findings td {vertical-align:top}
+.findings td:nth-child(2) {white-space:nowrap}
+.findings td:first-child {min-width:145px}
+details {margin:15px 0 0}
+summary {cursor:pointer;color:var(--link);font-weight:550}
+article.answer {margin:0 0 12px}
+.answer h3 {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:0}
+.payoffs {display:grid;grid-template-columns:auto 1fr 1fr;gap:9px;align-items:center;margin:15px 0}
+.payoffs input {width:100%}
+.payoffs b {font-size:14px}
+#information .white .controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+#alignment {scroll-margin-top:16px}
+#faultValue {color:var(--link);margin-left:9px;font-size:16px;font-weight:650}
+#alignment .controls {padding-bottom:13px}
+#alignment .num span {font-weight:650}
+#valueResult strong {display:block;font:32px/1.2 var(--serif);color:var(--link);margin-bottom:12px}
+.links {align-items:baseline;gap:9px 21px}
+footer {border-top:1px solid var(--line);padding:22px 0 35px;font-size:14px;color:var(--soft)}
+footer .wrap {justify-content:space-between}
+@media(max-width:1020px) {
+  .wrap {width:calc(100% - 56px)}
+  .top {gap:0 21px}
+  .primarynav {gap:18px}
+  .tabs {gap:0 17px}
+  .modelgrid {grid-template-columns:minmax(0,1fr)}
+  .inputs {display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;border-right:0}
+  .inputs p {grid-column:1/-1}
+}
+@media(max-width:880px) {
+  .top {padding-top:13px}
+  .primarynav {order:3;width:100%;gap:0 19px}
+  .primarynav a {padding:10px 0 8px;font-size:14px}
+  .top:not(:has(.primarynav)) {padding-bottom:12px}
+  .tabs a {font-size:13px;padding:9px 0}
+}
+@media(max-width:760px) {
+  .split,.notes,.hero-stat {grid-template-columns:1fr;gap:15px}
+  #bounds,#verdict {grid-area:auto}
+  .notes {gap:0}
+  .wrap {width:calc(100% - 36px)}
+  .brand {font-size:21px}
+  .edition {display:none}
+  .practice {font-size:14px}
+  .chapter {padding:29px 0 52px}
+  .sectionhead {margin-top:27px;gap:10px}
+  .sectionhead label,.controls label {flex:1 1 140px}
+  .controls {gap:12px;margin:18px 0}
+  .kicker {margin-bottom:10px}
+  label select,label input {font-size:16px;min-height:42px}
+  .pager {gap:8px}
+  .balance {min-width:610px}
+  .balance .rate {width:25%}
+  .findings td:first-child {min-width:112px}
+  .findings td:nth-child(3) {min-width:200px}
+  th,td {padding:10px 9px}
+}
+@media(max-width:590px) {
+  .primarynav {gap:0 15px}
+  .primarynav a {font-size:14px}
+  .inputs,#information #alignment .controls {grid-template-columns:1fr}
+}
+@media print {
+  .tabs,.practice,.primarynav,.pager,button,footer,.skip {display:none}
+  .wrap {width:100%}
+  .chapter {padding-top:20px}
+  .wide {overflow:visible}
+  body {font-size:12px}
+  h1 {font-size:36px}
+  h2 {font-size:24px}
+  .balance {min-width:0}
+  .mast {background:white;color:var(--ink)}
+  tr,figure {break-inside:avoid}
+  table,td.num,th.num,th {font-size:10px;white-space:normal}
+  th,td {padding:6px}
+  * {print-color-adjust:exact}
+}
+
+.order{padding:35px 0 48px}
+.order h1{font-size:clamp(36px,4.45vw,62px);margin-bottom:10px}
+.order h2{font-size:clamp(25px,2.8vw,36px);margin:0 0 10px}
+.order .deck{font-size:17px;max-width:77ch;margin-bottom:0}
+.overview{display:grid;grid-template-columns:1.45fr minmax(290px,1fr);gap:32px;align-items:center}
+.total{padding:20px 24px 17px;border-radius:2px;background:var(--quiet);overflow-wrap:anywhere}
+.total.flag{background:#fdf4ef}.total.flag .kicker{color:var(--warm)}
+.total p{margin:0;font-size:15px}.total .kicker{margin-bottom:8px}
+.params,.steps,.toolbar,.menu,.bottomline,.codeRow,.rowactions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.toolbar,.bottomline,.codeRow{justify-content:space-between}.toolbar{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.menu{gap:7px}.menu button,.rowactions button,.codeRow button{font-size:14px;min-height:38px;padding:6px 10px}
+.params{gap:18px}.params input{width:128px}.params label{min-width:90px}
+#situation{font-size:15px;margin:12px 0 15px;color:var(--soft)}
+.quote{border:1px solid var(--line);border-radius:2px;background:#fff;padding:10px 14px 12px;margin-bottom:8px;display:grid;grid-template-columns:48px repeat(6,minmax(0,1fr)) 85px;gap:11px;align-items:end}
+.quote .code{align-self:center;color:var(--link);font:600 21px var(--mono)}
+.quote label{min-width:0;font-size:12.5px}.quote input,.params input{font-size:16px;font-variant-numeric:tabular-nums;padding:6px 8px}
+.quote .planned{background:var(--quiet);border-color:#96abc8}
+.quote .invalid{background:#fff1e9;border-color:var(--warm)}
+.quote button{padding:7px 4px;font-size:13px}
+.quote button:disabled{background:var(--paper);color:var(--soft);border-color:var(--line)}
+.bottomline{margin:10px 0 23px}.bottomline p{margin:0}
+.analysis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;border-top:1px solid var(--line);padding-top:24px}
+.analysis .kicker{margin:0 0 9px}.analysis ul{margin:7px 0;padding-left:21px}
+.analysis p{margin:8px 0;font-size:15px}
+.breakdown{display:grid;grid-template-columns:auto 1fr auto;gap:14px;border-bottom:1px solid var(--line);padding:8px 0;align-items:baseline;font-size:15px;overflow-wrap:anywhere}
+.breakdown strong{font:600 16px var(--mono);color:var(--link)}
+.breakdown b{text-align:right;font-weight:650}
+#apply{margin-top:14px;font-size:14px}
+#json{width:100%;margin:10px 0;font:13px/1.5 var(--mono);padding:12px;border:1px solid var(--line);border-radius:2px;color:var(--body);resize:vertical}
+.order details{border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+.order details p{font-size:15px;max-width:90ch}.codeRow{margin-top:14px}
+@media(max-width:940px){.overview{grid-template-columns:1fr;gap:18px}.quote{grid-template-columns:44px repeat(3,minmax(0,1fr));padding:14px}.quote .code{grid-column:1}.quote button{grid-row:2;grid-column:1;font-size:11.5px;padding:4px 0}.analysis{gap:18px}.quote{grid-template-columns:64px repeat(3,minmax(0,1fr))}}
+@media(max-width:670px){.order{padding-top:24px}.order .kicker{font-size:11px}.params{gap:12px}.params label{flex:1}.params,.params input{width:100%}.menu{gap:6px}.menu button{font-size:13px}.top{gap:8px}.practice{margin:6px 0}.analysis{grid-template-columns:1fr}.quote{grid-template-columns:1fr 1fr;gap:9px}.quote .code{font-size:16px}.quote button{grid-row:1;grid-column:2;font-size:13px;min-height:34px}.code::before{content:"Quote "}.total{padding:17px}.breakdown{grid-template-columns:auto 1fr}.breakdown b{grid-column:2;text-align:left}.order .deck{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html">Decision Challenger</a>
+<span class="edition">Quote review</span><a class="practice" href="index.html#transfer">Study results</a></div></header>
+<main class="wrap order">
+<noscript>Enable JavaScript for the offline calculator.</noscript>
+<div class="overview">
+<div><div class="kicker">A check before committing</div><h1>Which order fits?</h1>
+<p class="deck">Compare offers for one interchangeable product. Check deadlines, quantity limits and fixed fees. See if splitting the order lowers the delivered cost.</p></div>
+<section class="total" id="total" role="status" aria-live="polite" aria-atomic="true"><div id="tag" class="kicker"></div><h2 id="verdict"></h2><p id="reason"></p></section>
+</div>
+<div class="toolbar">
+<div class="params"><label>Units required<input id="quantity" inputmode="numeric" autocomplete="off"></label>
+<label>Last acceptable day<input id="deadline" inputmode="numeric" autocomplete="off"></label></div>
+<div class="menu"><button class="quiet" id="studio">Invitation example</button><button class="quiet" id="labels">Label example</button><button class="quiet" id="fresh">New order</button></div>
+</div>
+<p id="situation"></p>
+<div id="offers"></div>
+<div class="bottomline"><p class="fine">Use one price unit throughout. Leave all proposed quantities blank for a fresh solution.</p>
+<div class="rowactions"><button class="quiet" id="undo" disabled>Undo</button><button id="add">+ Add quote</button></div></div>
+<div class="analysis">
+<section><div class="kicker">Proposed order</div><h2 id="proposalTitle"></h2><div id="audit"></div></section>
+<section><div class="kicker">One lowest-cost order</div><h2 id="bestTitle"></h2><div id="split"></div>
+<button id="apply" class="quiet" hidden>Fill proposed quantities from this order</button></section>
+</div>
+<details><summary>How the check works and where it can fail</summary>
+<p>Days use one common starting point. Delivery on the last day qualifies. For each offer, order nothing or an integer between its minimum and capacity. Pay the fixed fee once for each offer used. All selected offers must arrive on time and together supply the exact quantity.</p>
+<p>The calculator checks each possible group of eligible offers. It reserves each minimum and fills remaining units from the cheapest available sources. Tied prices can have several optimal orders. An infeasible proposal has no cost comparison. All inputs must be whole numbers from zero to 9,999,999. Quantity, minimum and capacity start at one.</p>
+<p>Confirm prices and dates against original records. The calculation assumes compatible items, independent suppliers, linear prices and no shared constraints. It cannot assess quality, uncertain delivery or volume discounts. Any price gap is a comparison of the entered offers. No order is placed.</p>
+</details>
+<details><summary>Recheck these inputs with the Python tool</summary>
+<div class="codeRow"><label for="json">Order JSON</label><button class="quiet" id="select">Select text</button></div>
+<textarea id="json" rows="10" readonly spellcheck="false" autocomplete="off"></textarea>
+<p>Save this text as <code>order.local.json</code> outside the source folder. Run <code>python -m decision_challenger.quotes ../order.local.json</code> from the project root if the file is in its parent folder.</p>
+</details>
+<p class="fine">Works locally without a model or analytics. Undo keeps up to 16 edits in memory. Reload to discard changes. Only enter anonymous, non-sensitive figures. This tool was built after the experiments. <a href="worksheet.html">Check a cost or benefit worksheet</a> · <a href="review.html">Prepare a review</a></p>
+</main>
+<script>
+"use strict";
+// Whole inputs at most seven digits keep even 12 fully used offers below 2^53.
+function dcOrderData(raw) {
+  function number(v, name, min = 0) {
+    const s = typeof v === "number" || typeof v === "string" ? String(v).trim() : "";
+    if (!/^[0-9]{1,7}$/.test(s) || Number(s) < min)
+      throw new Error(name + " needs a whole number from " + min + " to 9,999,999.");
+    return Number(s);
+  }
+  const quantity = number(raw.quantity, "Quantity", 1);
+  const deadline = number(raw.deadline, "Deadline");
+  const codes = Object.keys(raw.quotes);
+  if (codes.length < 1 || codes.length > 12 || codes.some(k => !/^[A-Z]$/.test(k)))
+    throw new Error("Use one to twelve offers identified by single letters.");
+  const quotes = {}, proposal = {};
+  for (const k of codes.sort()) {
+    const offer = raw.quotes[k];
+    const q = quotes[k] = {};
+    for (const name of ["minimum", "capacity", "days", "unit", "fixed"]) {
+      q[name] = number(offer[name], k + " " + name, ["minimum", "capacity"].includes(name) ? 1 : 0);
+    }
+    if (q.minimum > q.capacity) throw new Error(k + " has a minimum larger than its capacity.");
+  }
+  for (const [k, value] of Object.entries(raw.proposal)) {
+    if (!Object.hasOwn(quotes, k)) throw new Error("Proposal contains an unknown offer.");
+    if (typeof value === "string" && !value.trim()) continue;
+    proposal[k] = number(value, k + " proposed quantity");
+  }
+  return {quantity, deadline, quotes, proposal};
+}
+
+function dcOrder(raw) {
+  const {quantity, deadline, quotes, proposal} = dcOrderData(raw);
+  const audit = order => {
+    const allocation = {}, violations = [];
+    let n = 0, cost = 0;
+    for (const code of Object.keys(order).sort()) {
+      const q = quotes[code], units = order[code];
+      if (!units) continue;
+      n += units;
+      allocation[code] = units;
+      if (units < q.minimum || units > q.capacity) violations.push(code + " violates its order limits");
+      if (q.days > deadline) violations.push(code + " is late by " + (q.days - deadline) + " days");
+      cost += q.fixed + q.unit * units;
+    }
+    if (n !== quantity) violations.unshift("quantity " + n + " differs from the required " + quantity);
+    return {allocation, feasible:!violations.length, violations, delivered_cost:violations.length ? null : cost};
+  };
+  const prior = Object.keys(proposal).length ? audit(proposal) : null;
+  const ids = Object.keys(quotes).sort().filter(k => quotes[k].days <= deadline);
+  ids.sort((a,b) => quotes[a].unit - quotes[b].unit);
+  let best = null, bestTie = "";
+  // Visit all active sets. Within a set take every minimum before filling by unit cost.
+  for (let mask = 1; mask < 2 ** ids.length; mask++) {
+    const used = ids.filter((k, i) => (mask & (1 << i)) !== 0);
+    const allocation = {};
+    let left = quantity, total = 0, tie = String.fromCharCode(65 + used.length);
+    for (const k of used) {
+      const q = quotes[k];
+      left -= q.minimum;
+      allocation[k] = q.minimum;
+      total += q.fixed + q.unit * q.minimum;
+      tie += String.fromCharCode(65 + ids.indexOf(k));
+    }
+    if (left < 0) continue;
+    for (const k of used) {
+      const q = quotes[k], extra = Math.min(q.capacity - q.minimum, left);
+      allocation[k] += extra;
+      left -= extra;
+      total += q.unit * extra;
+      if (!left) break;
+    }
+    if (left) continue;
+    if (!best || total < best.delivered_cost || (total === best.delivered_cost && tie < bestTie)) {
+      best = audit(allocation);
+      bestTie = tie;
+    }
+  }
+  const gap = best && prior && prior.feasible ? prior.delivered_cost - best.delivered_cost : null;
+  const verdict = !best ? "no_feasible_order" : !prior ? "solution_found" : !prior.feasible ?
+    "infeasible_proposal" : gap ? "cheaper_order" : "optimal_proposal";
+  return {verdict, proposed:prior, one_optimum:best, excess_cost_if_feasible:gap, advisory_only:true};
+}
+if (typeof module !== "undefined" && module.exports) module.exports = {dcOrderData, dcOrder};
+
+(() => {
+  const examples = {"labels":{"quantity":1,"deadline":10,"quotes":{"A":{"minimum":1,"capacity":1,"days":8,"unit":460,"fixed":20},"B":{"minimum":1,"capacity":1,"days":12,"unit":350,"fixed":0},"C":{"minimum":1,"capacity":1,"days":10,"unit":410,"fixed":30}},"proposal":{"B":1}},"studio":{"quantity":200,"deadline":2,"quotes":{"A":{"minimum":200,"capacity":200,"days":2,"unit":0,"fixed":380},"B":{"minimum":1,"capacity":140,"days":2,"unit":1,"fixed":0},"C":{"minimum":50,"capacity":100,"days":1,"unit":2,"fixed":0}},"proposal":{"A":200}}};
+  const descriptions = {
+    studio: "Invitations · A is the rush job, B is the internal press and C is the nearby press. Friday is day 2.",
+    labels: "Labels · One complete print job. B is cheapest but needs 12 days. C delivers on day 10.",
+    fresh: "Enter one or more quotes. Use whole numbers, with all dates measured from the same starting day.",
+    edited: "Custom figures · Review the dates, limits and fees against your source records."
+  };
+  const fields = {
+    minimum: "Minimum", capacity: "Capacity", days: "Arrival day",
+    unit: "Unit price", fixed: "Fixed fee", proposed: "Proposed units"
+  };
+  const byId = id => document.getElementById(id);
+  const show = (id, text) => { byId(id).textContent = text; };
+  const element = (tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const fmt = value => value.toLocaleString("en-US");
+  const clone = data => JSON.parse(JSON.stringify(data));
+  const blank = () => ({minimum:1, capacity:"", days:"", unit:"", fixed:0});
+  const ids = "ABCDEFGHIJKL";
+  const history = [];
+  let raw, example, recommendation, changedField;
+  function remember(field = "") {
+    if (!field || field !== changedField) {
+      history.push({raw:clone(raw), example});
+      if (history.length > 16) history.shift();
+    }
+    changedField = field;
+    byId("undo").disabled = false;
+  }
+  function status(tag, verdict, reason, flag = false) {
+    show("tag", tag);
+    show("verdict", verdict);
+    show("reason", reason);
+    byId("total").classList.toggle("flag", flag);
+  }
+  const violation = text => text.replace(/by 1 days$/, "by 1 day").replace(/^quantity /, "Quantity ");
+  function describe(id, order, data) {
+    for (const [code, count] of Object.entries(order.allocation)) {
+      const q = data.quotes[code];
+      const row = element("div", undefined, "breakdown");
+      const fee = q.fixed ? " + " + fmt(q.fixed) : "";
+      const detail = fmt(count) + " × " + fmt(q.unit) + fee + " · day " + fmt(q.days);
+      row.append(element("strong", code), element("span", detail), element("b", fmt(count * q.unit + q.fixed)));
+      byId(id).append(row);
+    }
+  }
+  function check() {
+    show("situation", descriptions[example]);
+    byId("audit").replaceChildren();
+    byId("split").replaceChildren();
+    byId("apply").hidden = true;
+    byId("json").value = "";
+    recommendation = null;
+    let data, answer;
+    try {
+      data = dcOrderData(raw);
+      answer = dcOrder(data);
+    } catch (err) {
+      status("Check inputs", "Figures needed", err.message, true);
+      show("proposalTitle", "Awaiting figures");
+      show("bestTitle", "Awaiting figures");
+      return;
+    }
+    byId("json").value = JSON.stringify(data, null, 2);
+    const {proposed:prior, one_optimum:best, excess_cost_if_feasible:gap} = answer;
+    if (!prior) {
+      show("proposalTitle", "No proposal entered");
+      byId("audit").append(element("p", "Enter proposed units to compare an existing plan."));
+    } else if (!prior.feasible) {
+      show("proposalTitle", "Outside the limits");
+      const list = element("ul");
+      for (const issue of prior.violations) list.append(element("li", violation(issue)));
+      byId("audit").append(list);
+    } else {
+      show("proposalTitle", fmt(prior.delivered_cost) + " total");
+      describe("audit", prior, data);
+    }
+    if (!best) {
+      const available = Object.values(data.quotes).filter(q => q.days <= data.deadline);
+      const capacity = available.reduce((a, q) => a + q.capacity, 0);
+      const reason = !available.length ? "Every offer arrives after the deadline." :
+        capacity < data.quantity ? "Only " + fmt(capacity) + " of " + fmt(data.quantity) + " units can arrive by the deadline." :
+        "The allowed quantity ranges cannot supply this exact number of units on time.";
+      status("No feasible order", "No combination fits", reason, true);
+      show("bestTitle", "No feasible order");
+      byId("split").append(element("p", reason));
+      return;
+    }
+    recommendation = best.allocation;
+    const cost = fmt(best.delivered_cost);
+    const parts = Object.entries(recommendation).map(([k, n]) => fmt(n) + " from " + k);
+    const allocation = new Intl.ListFormat("en", {type:"conjunction"}).format(parts);
+    show("bestTitle", cost + " total");
+    describe("split", best, data);
+    if (!prior) status("Feasible order", cost + " total", "An order of " + allocation + " meets the quantity and deadline.");
+    else if (!prior.feasible) status("Proposal outside limits", "Revise the order",
+      violation(prior.violations[0]) + ". A feasible order costs " + cost + ".", true);
+    else if (gap > 0) status("Lower cost available", fmt(gap) + " less",
+      "The proposal costs " + fmt(prior.delivered_cost) + ". An order of " + allocation + " costs " + cost + " and meets the deadline.");
+    else status("Feasible proposal", "Already at minimum", "No eligible combination costs less than " + cost + ". Other orders may tie.");
+    byId("apply").hidden = gap === 0;
+  }
+  function edit(input, set) {
+    input.oninput = () => {
+      remember(input.id);
+      set(input.value);
+      example = "edited";
+      check();
+    };
+    input.onblur = () => { changedField = ""; };
+  }
+  function render() {
+    changedField = "";
+    for (const key of ["quantity", "deadline"]) {
+      const input = byId(key);
+      input.value = raw[key];
+      edit(input, v => { raw[key] = v; });
+    }
+    const container = byId("offers");
+    const codes = Object.keys(raw.quotes).sort();
+    container.replaceChildren();
+    for (const code of codes) {
+      const row = element("div", undefined, "quote");
+      row.append(element("span", code, "code"));
+      for (const [key, title] of Object.entries(fields)) {
+        const label = element("label", title);
+        const planned = key === "proposed";
+        const input = element("input", undefined, planned ? "planned" : "");
+        input.id = key + code;
+        input.inputMode = "numeric";
+        input.autocomplete = "off";
+        input.setAttribute("aria-label", code + " " + title.toLowerCase());
+        input.value = planned ? raw.proposal[code] ?? "" : raw.quotes[code][key];
+        edit(input, value => {
+          if (planned) raw.proposal[code] = value;
+          else raw.quotes[code][key] = value;
+        });
+        label.append(input);
+        row.append(label);
+      }
+      const remove = element("button", "Remove", "quiet");
+      remove.setAttribute("aria-label", "Remove " + code);
+      remove.disabled = codes.length === 1;
+      remove.onclick = () => {
+        remember();
+        delete raw.quotes[code];
+        delete raw.proposal[code];
+        example = "edited";
+        render();
+        byId("add").focus();
+      };
+      row.append(remove);
+      container.append(row);
+    }
+    byId("add").disabled = codes.length === ids.length;
+    byId("undo").disabled = !history.length;
+    check();
+  }
+  function load(key) {
+    if (raw) remember();
+    raw = key === "fresh" ? {quantity:"", deadline:"", quotes:{A:blank(), B:blank()}, proposal:{}} : clone(examples[key]);
+    example = key;
+    render();
+  }
+  for (const key of ["studio", "labels", "fresh"]) byId(key).onclick = () => load(key);
+  byId("undo").onclick = () => {
+    if (!history.length) return;
+    ({raw, example} = history.pop());
+    render();
+  };
+  byId("add").onclick = () => {
+    const code = Array.from(ids).find(k => !Object.hasOwn(raw.quotes, k));
+    if (!code) return;
+    remember();
+    raw.quotes[code] = blank();
+    example = "edited";
+    render();
+    byId("capacity" + code).focus();
+  };
+  byId("apply").onclick = () => {
+    if (!recommendation) return;
+    remember();
+    raw.proposal = clone(recommendation);
+    example = "edited";
+    render();
+    byId("undo").focus();
+  };
+  byId("select").onclick = () => {
+    byId("json").focus();
+    byId("json").select();
+  };
+  load("studio");
+})();
+
+</script>
+<footer class="wrap"><p>Decision Challenger contributors · AI-assisted research · <a href="licenses.html">Licenses and credits</a></p></footer></body>
+</html>

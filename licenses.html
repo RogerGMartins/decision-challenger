@@ -1,0 +1,261 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Licenses · Decision Challenger</title><style>:root{color-scheme:light;--ink:#17191d;--dim:#535d6b;--line:#d4d8df;--blue:#25569a;--rust:#a54026}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:17px/1.6 system-ui,sans-serif}
+main,nav,footer{max-width:1024px;margin:auto;padding-inline:28px}
+nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+nav{font-size:14px;border-bottom:1px solid var(--ink);padding-block:16px}nav strong{margin-right:auto;font-size:17px}
+nav a{text-decoration:none;color:var(--ink)}a{color:#174e94;text-underline-offset:3px}a:hover{text-decoration:underline}
+h1,h2,h3,p{max-width:740px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(38px,5.2vw,65px);margin:16px 0 20px;max-width:850px}h2{font-size:clamp(31px,4vw,42px);margin:10px 0 22px}h3{font-size:21px;line-height:1.3;margin:26px 0 10px}
+p{margin:12px 0 18px}.dek{font:23px/1.48 Georgia,serif}.over{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold;color:var(--blue)}
+small,.note,footer,figcaption{color:var(--dim);font-size:14px;line-height:1.5}
+section,header{padding-block:38px 22px}section{border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--ink);padding-block:22px 42px}
+figure{margin:24px 0}.row{justify-content:space-between}.row h3{margin:8px 0}
+select,button{max-width:100%;background:white;border:1px solid #979fa9;border-radius:3px;padding:8px;font:inherit;font-size:15px;color:inherit}
+button{cursor:pointer}button:hover{background:#eef4fc}label{font-size:15px}
+input[type=range]{accent-color:var(--blue);vertical-align:middle}summary{cursor:pointer;font-weight:600;padding:12px 0}
+details{border-top:1px solid var(--line);margin-top:16px}details[open]{padding-bottom:12px}
+.grid{display:grid;grid-template-columns:1.45fr 2fr 1.3fr;gap:8px 18px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;padding:16px 0}
+.grid b{font-size:13px}.gain,.loss{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.gain i,.loss i{height:11px;display:block;background:var(--blue)}.loss i{background:var(--rust)}
+.gain span,.loss span{min-width:30px;text-align:right}
+.track{flex:1;background:#edf0f4}.gain b{color:var(--blue)}.loss b{color:var(--rust)}
+.table,.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--dim);border-bottom:1px solid var(--ink)}tbody tr:hover{background:#f3f5f8}
+.forest{min-width:620px;display:grid;grid-template-columns:1.7fr 2fr 1.05fr;align-items:center;column-gap:16px;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+.forest .line{position:relative;border-bottom:1px solid #eef0f4;height:40px;background:linear-gradient(to right,transparent calc(35.714% - .5px),#777 calc(35.714% - .5px),#777 calc(35.714% + .5px),transparent calc(35.714% + .5px))}
+.forest i,.forest em{position:absolute;background:var(--blue);top:19px;height:2px}.forest em{width:9px;height:9px;top:15.5px;border-radius:50%;transform:translateX(-50%)}.forest span{text-align:right}.forest b{padding:10px 0}
+pre{white-space:pre-wrap;background:#f5f6f8;padding:18px;font:15px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+#caseText{max-width:760px}code{font-size:.92em;overflow-wrap:anywhere}output{font-weight:600}ul{padding-left:22px}
+:focus-visible{outline:3px solid #185cb4;outline-offset:3px}
+@media(max-width:650px){main,nav,footer{padding-inline:16px}nav{gap:8px 14px}nav strong{width:100%}.grid{grid-template-columns:1.5fr 1.2fr 1fr;font-size:13px;column-gap:9px}.grid b{font-size:12px}.gain,.loss{gap:3px}.gain span,.loss span{min-width:22px}th,td{padding:7px 6px}.dek{font-size:20px}input[type=range]{display:block}section,header{padding-block:25px 14px}}
+@media print{body{font-size:10pt}section{padding:16px 0}nav,button,input,select,.hideprint{display:none}h1{font-size:34pt}h2{font-size:23pt}h2,h3{break-after:avoid}figure,table,tr,.grid,.forest{break-inside:avoid}.scroll,.table{overflow:visible}*{print-color-adjust:exact}a{color:inherit}.forest{min-width:0;font-size:9pt}table{font-size:9pt}}
+</style></head>
+<body><main><header><div class="over">Decision Challenger · 0.2.1</div><h1>Licenses and credits</h1>
+    <p>Credit the Decision Challenger contributors, version 0.2.1. Include a link to the source you used and identify any changes. Reuse does not imply endorsement.</p>
+    <p>AI tools helped design the experiments, implement the software, evaluate decisions and draft the report. Models supplied the study decisions and some judgments. All scenarios are fictional. No human trial took place.</p>
+    <p>Original research text, figures, fictional cases and aggregate data are available under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International</a> where the contributors hold rights. Individual replies are withheld. Third-party material and marks remain outside this grant.</p>
+    <p>Software, templates, scripts and reusable skill instructions use Apache License 2.0. The software notice and license follow.</p>
+    <p>The external transfer study used <a href="https://github.com/suzgunmirac/BIG-Bench-Hard">BIG-Bench Hard</a> and the <a href="https://github.com/google/BIG-bench/tree/main/bigbench/benchmark_tasks/logical_deduction">original logical deduction task</a>. Question text and model weights are excluded.</p>
+    </header><section><h2>Software terms</h2><pre>Decision Challenger
+Copyright 2027 Decision Challenger contributors
+
+Original software, evaluation tools, interface code and reusable skills
+are licensed under the Apache License, Version 2.0.
+
+Original research text, figures, fictional case material and published
+aggregate statistics are licensed separately under CC BY 4.0, to the
+extent the contributors hold rights. https://creativecommons.org/licenses/by/4.0/
+
+Third-party works and marks are excluded from these grants.
+AI tools assisted design, software development, evaluation and writing.
+
+Apache License
+                           Version 2.0, January 2004
+                        https://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      &quot;License&quot; shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      &quot;Licensor&quot; shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      &quot;Legal Entity&quot; shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      &quot;control&quot; means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      &quot;You&quot; (or &quot;Your&quot;) shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      &quot;Source&quot; form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      &quot;Object&quot; form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      &quot;Work&quot; shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      &quot;Derivative Works&quot; shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      &quot;Contribution&quot; shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, &quot;submitted&quot;
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as &quot;Not a Contribution.&quot;
+
+      &quot;Contributor&quot; shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a &quot;NOTICE&quot; text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an &quot;AS IS&quot; BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets &quot;[]&quot;
+      replaced with your own identifying information. (Don&#x27;t include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same &quot;printed page&quot; as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the &quot;License&quot;);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       https://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an &quot;AS IS&quot; BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></section></main>
+<footer>Decision Challenger contributors · AI-assisted research <a href="licenses.html">Licenses and credits</a> <a href="index.html">Study</a></footer></body></html>
