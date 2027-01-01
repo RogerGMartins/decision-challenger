@@ -2,7 +2,16 @@
 
 When does an AI reviewer improve a plan, and when does it spoil one that already works? This project tests three review skills, alternative prompting techniques and decision rules that check a change before accepting it.
 
-[Read the interactive report](report/index.html) · [Reproduce the results](docs/replay.md) · [Design a fresh test](docs/future-tests.md) · [Try the tools](examples/README.md)
+[Read the interactive report](https://rogergmartins.github.io/decision-challenger/) · [Reproduce the results](docs/replay.md) · [Design a fresh test](docs/future-tests.md) · [Try the tools](examples/README.md)
+
+## What worked best?
+
+**Keep the current plan unless you can verify a better one.** Asking an AI to challenge a plan sometimes spoiled a good decision. No review prompt consistently won across the tasks we tested.
+
+* **If you can check every option, use an exact solver.** On the portfolio tasks, exhaustive search improved all 288 flawed plans and preserved all 288 sound ones.
+* **If you can only check a few options, ask the AI for three distinct plans** without showing it your current choice. Use the [portfolio checker](decision_challenger/portfolio.py) or your own calculation to reject infeasible options and score the rest. Switch only if the best one beats your current plan. This improved **278 of 288** flawed plans and spoiled **0 of 288** sound ones.
+
+Those checks relied on complete, accurate rules. If a key fact is uncertain, use [Change Test](skills/change-test/SKILL.md) to identify what to verify before switching. We haven't established a best method for judgment calls.
 
 **Public research edition 0.2.1** · Decision Challenger contributors. AI tools assisted the study design, implementation, evaluation and writing. The decisions are fictional. Models supplied the experimental responses and some judgments. No humans participated as study subjects. This release contains aggregate statistics, task generators and scoring code. It excludes individual model responses, grading records and model-generated examples.
 
