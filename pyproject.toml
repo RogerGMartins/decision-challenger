@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "decision-challenger"
+version = "0.2.1"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+description = "A selective second opinion and reproducible decision-quality experiments"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["decision-support", "evaluation", "language-models"]
+
+[project.scripts]
+decision-challenger = "decision_challenger.__main__:main"
+decision-challenger-quotes = "decision_challenger.quotes:main"
+decision-challenger-portfolio = "decision_challenger.portfolio:main"
+decision-challenger-review = "decision_challenger.plan_review:main"
+decision-challenger-cartons = "decision_challenger.cartons:main"
+decision-challenger-robust = "decision_challenger.robust:main"
+decision-challenger-signals = "decision_challenger.signals:main"
+
+[tool.setuptools]
+packages = ["decision_challenger", "decision_challenger.skill_data", "decision_challenger.plan_review_data", "decision_challenger.change_test_data"]
+include-package-data = false
+
+[tool.setuptools.package-dir]
+"decision_challenger.skill_data" = "skills/decision-challenger"
+"decision_challenger.plan_review_data" = "skills/plan-review"
+"decision_challenger.change_test_data" = "skills/change-test"
+
+[tool.setuptools.package-data]
+"decision_challenger.skill_data" = ["SKILL.md", "agents/openai.yaml"]
+"decision_challenger.plan_review_data" = ["SKILL.md", "agents/openai.yaml"]
+"decision_challenger.change_test_data" = ["SKILL.md", "agents/openai.yaml"]
+
+[tool.black]
+line-length = 100
+
+[tool.ruff]
+line-length = 100

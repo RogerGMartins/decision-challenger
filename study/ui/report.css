@@ -1,0 +1,33 @@
+:root{color-scheme:light;--ink:#17191d;--dim:#535d6b;--line:#d4d8df;--blue:#25569a;--rust:#a54026}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:white;font:17px/1.6 system-ui,sans-serif}
+main,nav,footer{max-width:1024px;margin:auto;padding-inline:28px}
+nav,footer,.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px}
+nav{font-size:14px;border-bottom:1px solid var(--ink);padding-block:16px}nav strong{margin-right:auto;font-size:17px}
+nav a{text-decoration:none;color:var(--ink)}a{color:#174e94;text-underline-offset:3px}a:hover{text-decoration:underline}
+h1,h2,h3,p{max-width:740px}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.1;letter-spacing:-.035em}
+h1{font-size:clamp(38px,5.2vw,65px);margin:16px 0 20px;max-width:850px}h2{font-size:clamp(31px,4vw,42px);margin:10px 0 22px}h3{font-size:21px;line-height:1.3;margin:26px 0 10px}
+p{margin:12px 0 18px}.dek{font:23px/1.48 Georgia,serif}.over{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:bold;color:var(--blue)}
+small,.note,footer,figcaption{color:var(--dim);font-size:14px;line-height:1.5}
+section,header{padding-block:38px 22px}section{border-top:1px solid var(--line)}
+footer{border-top:1px solid var(--ink);padding-block:22px 42px}
+figure{margin:24px 0}.row{justify-content:space-between}.row h3{margin:8px 0}
+select,button{max-width:100%;background:white;border:1px solid #979fa9;border-radius:3px;padding:8px;font:inherit;font-size:15px;color:inherit}
+button{cursor:pointer}button:hover{background:#eef4fc}label{font-size:15px}
+input[type=range]{accent-color:var(--blue);vertical-align:middle}summary{cursor:pointer;font-weight:600;padding:12px 0}
+details{border-top:1px solid var(--line);margin-top:16px}details[open]{padding-bottom:12px}
+.grid{display:grid;grid-template-columns:1.45fr 2fr 1.3fr;gap:8px 18px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums;padding:16px 0}
+.grid b{font-size:13px}.gain,.loss{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.gain i,.loss i{height:11px;display:block;background:var(--blue)}.loss i{background:var(--rust)}
+.gain span,.loss span{min-width:30px;text-align:right}
+.track{flex:1;background:#edf0f4}.gain b{color:var(--blue)}.loss b{color:var(--rust)}
+.table,.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+th,td{padding:9px 11px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left;padding-left:0}
+thead th{font-size:13px;color:var(--dim);border-bottom:1px solid var(--ink)}tbody tr:hover{background:#f3f5f8}
+.forest{min-width:620px;display:grid;grid-template-columns:1.7fr 2fr 1.05fr;align-items:center;column-gap:16px;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
+.forest .line{position:relative;border-bottom:1px solid #eef0f4;height:40px;background:linear-gradient(to right,transparent calc(35.714% - .5px),#777 calc(35.714% - .5px),#777 calc(35.714% + .5px),transparent calc(35.714% + .5px))}
+.forest i,.forest em{position:absolute;background:var(--blue);top:19px;height:2px}.forest em{width:9px;height:9px;top:15.5px;border-radius:50%;transform:translateX(-50%)}.forest span{text-align:right}.forest b{padding:10px 0}
+pre{white-space:pre-wrap;background:#f5f6f8;padding:18px;font:15px/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+#caseText{max-width:760px}code{font-size:.92em;overflow-wrap:anywhere}output{font-weight:600}ul{padding-left:22px}
+:focus-visible{outline:3px solid #185cb4;outline-offset:3px}
+@media(max-width:650px){main,nav,footer{padding-inline:16px}nav{gap:8px 14px}nav strong{width:100%}.grid{grid-template-columns:1.5fr 1.2fr 1fr;font-size:13px;column-gap:9px}.grid b{font-size:12px}.gain,.loss{gap:3px}.gain span,.loss span{min-width:22px}th,td{padding:7px 6px}.dek{font-size:20px}input[type=range]{display:block}section,header{padding-block:25px 14px}}
+@media print{body{font-size:10pt}section{padding:16px 0}nav,button,input,select,.hideprint{display:none}h1{font-size:34pt}h2{font-size:23pt}h2,h3{break-after:avoid}figure,table,tr,.grid,.forest{break-inside:avoid}.scroll,.table{overflow:visible}*{print-color-adjust:exact}a{color:inherit}.forest{min-width:0;font-size:9pt}table{font-size:9pt}}

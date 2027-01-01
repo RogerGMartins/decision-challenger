@@ -1,0 +1,37 @@
+name: Reproduce offline
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+jobs:
+  verify:
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B -m study.preflight --clean-tree
+      - run: python -B -m unittest discover -s tests -v
+      - run: python -B -m study.reproduce
+      - run: python -m study.bundle --out ../review-copy.zip
+      - run: python -m pip install --no-deps .
+      - run: decision-challenger check examples/record-check.json
+      - run: decision-challenger-quotes examples/labels-quotes.json
+      - run: decision-challenger-portfolio examples/portfolio.json
+      - run: decision-challenger-cartons examples/cartons.json
+      - run: decision-challenger-robust examples/robust.json
+      - run: decision-challenger-signals examples/signal.json
+      - run: decision-challenger-review examples/brief.txt --fictional --method plan-review
+      - run: decision-challenger-review examples/brief.txt --fictional --method change-test
+      - run: decision-challenger consult examples/brief.txt --fictional --preview
+      - run: python -B -m study.pages --out ../review-site.zip

@@ -1,0 +1,38 @@
+{
+  "pilot": {
+    "count": 144,
+    "sha256": "81a0072a57395b0d25f2c4f5498b824e42799f0597ebf14faea5552c2f9908b6"
+  },
+  "confirm": {
+    "count": 432,
+    "sha256": "43dcdedf7c0cda3815580a4f8b035bf09df88aee9c8318274f3d17617e83b3c3"
+  },
+  "suppliers": {
+    "count": 160,
+    "sha256": "61e7fc75858b63c218f7c3d32f41165317a1a65e92376786653ac3e856917efd"
+  },
+  "solo": {
+    "count": 360,
+    "sha256": "ade0fbad3df9ef51f963cb343c1dd47a8abbd3ecfadceb0417c196ba66282170"
+  },
+  "field": {
+    "count": 120,
+    "sha256": "8e852473767c63e2c0010f2e50054d5d52a5a04de08badc0a8ff87476f23032f"
+  },
+  "revision": {
+    "count": 448,
+    "sha256": "5ebe8d631241c4e974fdd8dbd8523507bf159f036c8227ff5a8834c8210ac377"
+  },
+  "signal": {
+    "count": 192,
+    "sha256": "60773e19523efb0a766df57e2821b3298941c29a95c330c23b6411a759c5d828"
+  },
+  "sequence": {
+    "count": 144,
+    "sha256": "bbfb80fa57cf2404f043a4c9f5531cef6e4e24fa67c6546a03054e860237e4e5"
+  },
+  "panel": {
+    "count": 72,
+    "sha256": "cbf67d65d2f3aae8f0c0dc8ec110c50d8dc3ca50fe05345164b2ed2878cc00d4"
+  }
+}

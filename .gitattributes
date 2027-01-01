@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Preserve skill sources with CRLF exactly as packaged in the wheel and ZIP files.
+skills/decision-challenger/SKILL.md -text !eol
+skills/decision-challenger/agents/openai.yaml -text !eol
+skills/plan-review/SKILL.md -text !eol
+skills/plan-review/agents/openai.yaml -text !eol
+*.gz binary
+*.pdf binary
+*.zip binary
+*.png binary

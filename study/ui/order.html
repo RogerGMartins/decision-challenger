@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Check supplier quotes · Decision Challenger</title>
+<style>
+/*STYLE*/
+.order{padding:35px 0 48px}
+.order h1{font-size:clamp(36px,4.45vw,62px);margin-bottom:10px}
+.order h2{font-size:clamp(25px,2.8vw,36px);margin:0 0 10px}
+.order .deck{font-size:17px;max-width:77ch;margin-bottom:0}
+.overview{display:grid;grid-template-columns:1.45fr minmax(290px,1fr);gap:32px;align-items:center}
+.total{padding:20px 24px 17px;border-radius:2px;background:var(--quiet);overflow-wrap:anywhere}
+.total.flag{background:#fdf4ef}.total.flag .kicker{color:var(--warm)}
+.total p{margin:0;font-size:15px}.total .kicker{margin-bottom:8px}
+.params,.steps,.toolbar,.menu,.bottomline,.codeRow,.rowactions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.toolbar,.bottomline,.codeRow{justify-content:space-between}.toolbar{border-top:1px solid var(--line);padding-top:18px;margin-top:24px}
+.menu{gap:7px}.menu button,.rowactions button,.codeRow button{font-size:14px;min-height:38px;padding:6px 10px}
+.params{gap:18px}.params input{width:128px}.params label{min-width:90px}
+#situation{font-size:15px;margin:12px 0 15px;color:var(--soft)}
+.quote{border:1px solid var(--line);border-radius:2px;background:#fff;padding:10px 14px 12px;margin-bottom:8px;display:grid;grid-template-columns:48px repeat(6,minmax(0,1fr)) 85px;gap:11px;align-items:end}
+.quote .code{align-self:center;color:var(--link);font:600 21px var(--mono)}
+.quote label{min-width:0;font-size:12.5px}.quote input,.params input{font-size:16px;font-variant-numeric:tabular-nums;padding:6px 8px}
+.quote .planned{background:var(--quiet);border-color:#96abc8}
+.quote .invalid{background:#fff1e9;border-color:var(--warm)}
+.quote button{padding:7px 4px;font-size:13px}
+.quote button:disabled{background:var(--paper);color:var(--soft);border-color:var(--line)}
+.bottomline{margin:10px 0 23px}.bottomline p{margin:0}
+.analysis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px;border-top:1px solid var(--line);padding-top:24px}
+.analysis .kicker{margin:0 0 9px}.analysis ul{margin:7px 0;padding-left:21px}
+.analysis p{margin:8px 0;font-size:15px}
+.breakdown{display:grid;grid-template-columns:auto 1fr auto;gap:14px;border-bottom:1px solid var(--line);padding:8px 0;align-items:baseline;font-size:15px;overflow-wrap:anywhere}
+.breakdown strong{font:600 16px var(--mono);color:var(--link)}
+.breakdown b{text-align:right;font-weight:650}
+#apply{margin-top:14px;font-size:14px}
+#json{width:100%;margin:10px 0;font:13px/1.5 var(--mono);padding:12px;border:1px solid var(--line);border-radius:2px;color:var(--body);resize:vertical}
+.order details{border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+.order details p{font-size:15px;max-width:90ch}.codeRow{margin-top:14px}
+@media(max-width:940px){.overview{grid-template-columns:1fr;gap:18px}.quote{grid-template-columns:44px repeat(3,minmax(0,1fr));padding:14px}.quote .code{grid-column:1}.quote button{grid-row:2;grid-column:1;font-size:11.5px;padding:4px 0}.analysis{gap:18px}.quote{grid-template-columns:64px repeat(3,minmax(0,1fr))}}
+@media(max-width:670px){.order{padding-top:24px}.order .kicker{font-size:11px}.params{gap:12px}.params label{flex:1}.params,.params input{width:100%}.menu{gap:6px}.menu button{font-size:13px}.top{gap:8px}.practice{margin:6px 0}.analysis{grid-template-columns:1fr}.quote{grid-template-columns:1fr 1fr;gap:9px}.quote .code{font-size:16px}.quote button{grid-row:1;grid-column:2;font-size:13px;min-height:34px}.code::before{content:"Quote "}.total{padding:17px}.breakdown{grid-template-columns:auto 1fr}.breakdown b{grid-column:2;text-align:left}.order .deck{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html">Decision Challenger</a>
+<span class="edition">Quote review</span><a class="practice" href="index.html#transfer">Study results</a></div></header>
+<main class="wrap order">
+<noscript>Enable JavaScript for the offline calculator.</noscript>
+<div class="overview">
+<div><div class="kicker">A check before committing</div><h1>Which order fits?</h1>
+<p class="deck">Compare offers for one interchangeable product. Check deadlines, quantity limits and fixed fees. See if splitting the order lowers the delivered cost.</p></div>
+<section class="total" id="total" role="status" aria-live="polite" aria-atomic="true"><div id="tag" class="kicker"></div><h2 id="verdict"></h2><p id="reason"></p></section>
+</div>
+<div class="toolbar">
+<div class="params"><label>Units required<input id="quantity" inputmode="numeric" autocomplete="off"></label>
+<label>Last acceptable day<input id="deadline" inputmode="numeric" autocomplete="off"></label></div>
+<div class="menu"><button class="quiet" id="studio">Invitation example</button><button class="quiet" id="labels">Label example</button><button class="quiet" id="fresh">New order</button></div>
+</div>
+<p id="situation"></p>
+<div id="offers"></div>
+<div class="bottomline"><p class="fine">Use one price unit throughout. Leave all proposed quantities blank for a fresh solution.</p>
+<div class="rowactions"><button class="quiet" id="undo" disabled>Undo</button><button id="add">+ Add quote</button></div></div>
+<div class="analysis">
+<section><div class="kicker">Proposed order</div><h2 id="proposalTitle"></h2><div id="audit"></div></section>
+<section><div class="kicker">One lowest-cost order</div><h2 id="bestTitle"></h2><div id="split"></div>
+<button id="apply" class="quiet" hidden>Fill proposed quantities from this order</button></section>
+</div>
+<details><summary>How the check works and where it can fail</summary>
+<p>Days use one common starting point. Delivery on the last day qualifies. For each offer, order nothing or an integer between its minimum and capacity. Pay the fixed fee once for each offer used. All selected offers must arrive on time and together supply the exact quantity.</p>
+<p>The calculator checks each possible group of eligible offers. It reserves each minimum and fills remaining units from the cheapest available sources. Tied prices can have several optimal orders. An infeasible proposal has no cost comparison. All inputs must be whole numbers from zero to 9,999,999. Quantity, minimum and capacity start at one.</p>
+<p>Confirm prices and dates against original records. The calculation assumes compatible items, independent suppliers, linear prices and no shared constraints. It cannot assess quality, uncertain delivery or volume discounts. Any price gap is a comparison of the entered offers. No order is placed.</p>
+</details>
+<details><summary>Recheck these inputs with the Python tool</summary>
+<div class="codeRow"><label for="json">Order JSON</label><button class="quiet" id="select">Select text</button></div>
+<textarea id="json" rows="10" readonly spellcheck="false" autocomplete="off"></textarea>
+<p>Save this text as <code>order.local.json</code> outside the source folder. Run <code>python -m decision_challenger.quotes ../order.local.json</code> from the project root if the file is in its parent folder.</p>
+</details>
+<p class="fine">Works locally without a model or analytics. Undo keeps up to 16 edits in memory. Reload to discard changes. Only enter anonymous, non-sensitive figures. This tool was built after the experiments. <a href="worksheet.html">Check a cost or benefit worksheet</a> · <a href="review.html">Prepare a review</a></p>
+</main>
+<script>
+/*MODEL*/
+/*UI*/
+</script>
+<footer class="wrap"><p>Decision Challenger contributors · AI-assisted research · <a href="licenses.html">Licenses and credits</a></p></footer></body>
+</html>

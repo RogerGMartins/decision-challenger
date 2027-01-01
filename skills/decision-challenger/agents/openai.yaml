@@ -1,0 +1,4 @@
+interface:
+  display_name: "Decision Challenger"
+  short_description: "Check a plan for material risks and missed upside"
+  default_prompt: "Use $decision-challenger to review this proposal and identify what could change the decision."

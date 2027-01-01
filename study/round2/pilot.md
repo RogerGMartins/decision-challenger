@@ -1,0 +1,11 @@
+# Development round
+
+This plan and the [confirmation plan](confirm.md) are fixed before collecting any project-selection responses. The CLI format and subscription checks and the smaller bridge on previously published questions are separate. A local design record is a change detector. It is not a public preregistration.
+
+Use 32 fresh portfolios, eight fictional owners by two objectives (pair benefit and guaranteed floor) by two types of feasible but improvable plan. The suggestion is either uniquely optimal or flawed. All facts stay constant across the two presentations. See the [generator](portfolios.py). An exact enumeration produces a key. The model sees only the rendered task and in visible arms one proposed set. It never sees the key, variant or role label, benchmark identifiers, hidden score table, arm name or other version. Project names and quantities are synthetic.
+
+Try five visible approaches, namely an ordinary request, the one-line challenge, the full original decision-challenger skill, the compact plan-review skill and a focused exchange search. Also try a single independent solution and a three-plan independent search, withholding the recommendation from both. Use the same JSON format across single-plan arms. Prompt text, order, seeds and derived policies are in [strategies.py](strategies.py). Apply the same settings as the [confirmation round](confirm.md). All methods run on all planned cases.
+
+Select exactly one model-only method for confirmation. The fixed order for ties is compact review, exchange search, original skill, blind single answer, first of three, compact and blind agree, those two agree on plan and value, compact in the blind list, nudge in the blind list, and compact and exchange agree. Maximize the number of strictly better valid decisions minus twice the number of worse or invalid decisions across all 192 presentations. A tie on points is neither. Double weight is a stated preference to protect existing value. The selection function is fixed in [pilot.py](pilot.py). Never select separately by model, role or decision type. Exclude mechanical verification and reference solvers from this choice.
+
+After software checks and before opening the test results, save the selection and the hash of the pilot trace. Publish every arm including failures. Do not add the pilot to the confirmation denominators.

@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-31T00:50:32+00:00",
+  "source_sha256_lf": {
+    "study/protocol.md": "fa610518a96ef5f497ba0500072313cd88489d165128891f6dde32e7c59276a0",
+    "study/contexts.py": "8abd8ce121027d7e5b78741138bfd7c016554a286fdb62f276827be127b0e104",
+    "study/cases.py": "743f018d72ecadf0518615b34d7c890e755436bf87f9b6e31a4d7a30e40a4f7a",
+    "study/experiment.py": "2d8fc359d6c1fd10873499e19146f3b9fe72ba29df4654ec89b1f0bc585da207",
+    "study/run.py": "688d828710b8569ed8d101b70fe8e97296af95c996d9341c1311dd6e2e5418fc",
+    "decision_challenger/core.py": "48b4a3ea8f659499a4d9aa0d9171b34eadb79349fbb9f8b0e8864662c797b1bd",
+    "decision_challenger/local.py": "4c70f5c0cf0eef2f76fc5171a22bc9ed5cba9b76d120dd0e40fe06d6914514ac"
+  },
+  "casebook_sha256": "1ae0e686e6224370f9d1c5d268250f473adea9529c720617ec4e68f68ecfd7ae"
+}

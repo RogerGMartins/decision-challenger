@@ -1,0 +1,4 @@
+{"case":"D0001","metric":"net_points","forecast_delta":12,"adopted":true,"observed":102,"comparison":96,"cost":1}
+{"case":"D0002","metric":"net_points","forecast_delta":9,"adopted":true,"observed":89,"comparison":null,"cost":2}
+{"case":"D0003","metric":"net_points","forecast_delta":14,"adopted":false,"observed":72,"comparison":null,"cost":1}
+{"case":"D0004","metric":"net_points","forecast_delta":8,"adopted":null,"observed":null,"comparison":null,"cost":1}

@@ -1,0 +1,73 @@
+<nav><strong>Decision Challenger</strong><a href="#compare">Methods</a><a href="#transfer">Effects</a><a href="#cases">Cases</a><a href="#local">First study</a><a href="#data">Data</a><a href="review.html">Review a plan</a></nav>
+<main>
+<header>
+<div class="over">Decision research &nbsp; / &nbsp; Public edition 0.2.1</div>
+<h1>When should AI challenge a plan?</h1>
+<p class="dek">Checking three alternatives improved 278 of 288 flawed proposals and preserved every sound one. Checking the first alternative alone improved 277.</p>
+<p>All 26 extra net improvements over a one-line challenge came from Terra. Sol and Astra had little room left to improve. Across three models, the gain was <strong>4.51 per 100 proposals</strong> (97.5% interval +1.91 to +7.81). We set a target of five before testing.</p>
+<p class="note">Decision Challenger contributors · AI tools helped design, code, evaluate and write this study. All decisions are fictional. The public edition contains statistics and generated tasks. Individual model replies are withheld. <a href="licenses.html">Credits and licenses</a></p>
+</header>
+<section id="compare">
+<div class="over">01 &nbsp; / &nbsp; Portfolios</div>
+<h2>How often did a review help?</h2>
+<p>Each model saw 96 project problems twice, once with the optimal proposal and once with a feasible alternative. We kept the proposal hidden when asking for an independent list. A checker accepted only feasible changes that beat the starting value.</p>
+<figure>
+<div class="row"><label>Sample <select id="cohort"></select></label><span class="note" id="scope"></span></div>
+<div class="grid" id="bars" aria-live="polite"></div>
+<figcaption>Figure 1. Both bars use the full number of proposals of their respective type as the scale. Blue counts improvements. Rust counts damage. The sample selector also updates the table below.</figcaption>
+</figure>
+<p>A one-line challenge improved 266 flawed plans but spoiled ten sound ones and made four flawed plans worse. Plan Review gained nothing on net. The ordinary request did better than either. A separate development round on 32 problems selected Plan Review for testing.</p>
+<p>Checking alternatives works here because every constraint and payoff is known. The guarantee comes from the acceptance rule. Exhaustive search solved every case. Incomplete terms, transcription mistakes and unmeasured costs can defeat that protection.</p>
+<h3>How much does a mistake cost?</h3>
+<p>Try a different mix of proposals and a larger penalty for damage. Only the last column changes. It estimates improvements minus weighted harms per 100 proposals under the selected assumptions. The observed net counts each harm once.</p>
+<div class="row"><label>Sound proposals <input type="range" id="share" value="50" min="0" max="100" step="5"> <output id="pct"></output></label><label>Cost of harm <input type="range" id="weight" min="1" max="10" value="1"> <output id="weightText"></output></label></div>
+<div class="table"><table><thead><tr><th>Method</th><th>Flawed improved</th><th>Sound spoiled</th><th>Flawed worsened</th><th>Net</th><th>Scenario / 100</th></tr></thead><tbody id="methods"></tbody></table></div>
+<p class="note">The groups above are descriptive. Selecting the best method after seeing these results would require a new test. The first-of-three row uses a list generated together. Requesting only one idea could change the answer.</p>
+</section>
+<section id="transfer">
+<div class="over">02 &nbsp; / &nbsp; Planned comparisons</div>
+<h2>Did the gains carry over?</h2>
+<p>No comparison met all four criteria. Each required a positive lower bound, at least five more net improvements per 100, at most two percentage points lost on flawed proposals and no more than 2% of sound proposals damaged.</p>
+<figure>
+<div class="scroll"><div class="forest"><b>Comparison</b><b>← Worse &nbsp; &nbsp; &nbsp; 0 &nbsp; &nbsp; &nbsp; Better →</b><span>Estimate [interval]</span>{{forest}}</div></div>
+<figcaption>Figure 2. Net improvements per 100 starts relative to the one-line challenge, except verdict last versus first and majority vote versus Sol. The vertical line marks zero. Intervals use 20,000 paired block resamples, with 97.5% coverage for portfolios, 98.33% for orders and information, and 95% for the two single comparisons.</figcaption>
+</figure>
+<p>Orders included switching costs and corrections. The information task asked whether to buy an imperfect report before acting. In both, solving from a transcription could still fail if a model copied the wrong terms. Moving the verdict to the end did not increase the observed net score. On 48 new, larger portfolios, Sol already improved all 48 flawed proposals.</p>
+<details><summary>Inspect the ten comparisons and their denominators</summary>{{transfer}}</details>
+</section>
+<section id="scoring">
+<div class="over">03 &nbsp; / &nbsp; Exploratory tests</div>
+<h2>When the checker is another judgment</h2>
+<p>We hid authorship and shuffled the starting plan among the alternatives. Requiring the same winner after reversing the list prevented the two observed losses on sound plans, at the expense of nine improvements. These comparisons reuse the original portfolios.</p>
+{{votes}}
+<p>Two reviewers can make the same mistake. Agreement alone cannot verify a price, constraint or preference. <a href="review.html#scoring">Try the anonymous review worksheet</a> with invented scores.</p>
+<h3>When one fact changes the right advice</h3>
+<p>In 24 scenarios, the ending determined whether to keep a plan, revise it or check a missing fact. Two models answered each version. A family passed only if all three actions and explanations met the rubric. Two model graders disagreed on 70 of 720 replies.</p>
+{{field}}
+<p class="note">A spoiled plan is an active change away from a sound proposal. Asking an unnecessary question is scored separately. These ratings measure performance on a rubric. No people were enrolled.</p>
+</section>
+<section id="cases">
+<div class="over">04 &nbsp; / &nbsp; Casebook</div>
+<h2>Try a portfolio problem</h2>
+<p>The facts and reference optimum come from the generator and exhaustive search. No model decisions appear in this exercise.</p>
+<div class="row"><label>Role <select id="role"></select></label><label>Case <select id="case"></select></label><button type="button" id="next">Next case →</button></div>
+<pre id="caseText"></pre>
+<details id="solution"><summary>Reveal the starting set and reference solution</summary><p id="key"></p></details>
+</section>
+<section id="local">
+<div class="over">05 &nbsp; / &nbsp; First study</div>
+<h2>More rescues, more reversals</h2>
+<p>Qwen and Phi each saw the same 288 fictional briefs with a sound suggestion and with a flawed one. Selective review got 54 more flawed starts right than a one-line challenge. It also lost 41 correct decisions on sound starts.</p>
+{{local}}
+<p>The primary accuracy difference was <strong>+1.13 percentage points</strong> (95% interval −1.04 to +3.30). We resampled whole briefs 10,000 times within 48 role and task groups. The result missed the practical threshold and does not establish a general benefit.</p>
+<p>On a later subset with the three primary ChatGPT models, the one-line prompt already got 287 of 288 decisions right. That ceiling motivated the harder project problems. The studies use different tasks, scoring and inference settings.</p>
+<p><a href="practice.html">Practice on a fictional brief</a> · <a href="worksheet.html">Check a worksheet</a> · <a href="order.html">Compare supplier quotes</a></p>
+</section>
+<section id="data">
+<div class="over">06 &nbsp; / &nbsp; Reproduction</div>
+<h2>What can be checked?</h2>
+<p>The follow-up used GPT-6.1 Terra, GPT-6.2 Sol and GPT-6.3 Astra via the Codex CLI with ChatGPT sign-in. GPT-6 Luna contributed to selected extensions. These are requested model identifiers. The provider’s internal versions were unavailable. Across 13 stages there were 2,670 scheduled requests with 15,562 slots, including grading and controls. One rejected call left 12 missing ratings. Four other slots had invalid formats.</p>
+<p>Download <a href="../results/paired.csv">paired differences</a> or <a href="../results/blocks.csv">block counts</a>. In the source distribution, run <code>python -B -m study.reproduce</code> to recalculate the first interval and ten planned effects. The files cannot independently establish how the original replies were parsed or graded. Fresh generations can differ.</p>
+<p>Aggregate results &nbsp; <a href="../results/primary.json">First study</a> · <a href="../results/extensions.json">Extensions</a> · <a href="../results/diagnostics.json">Diagnostics</a> · <a href="../results/followup.json">Follow-up studies</a></p>
+<p class="note">A fictional optimum reflects the stated objective. These studies do not estimate adoption, human benefit or financial returns. Use your browser’s print command for a paper copy of this edition.</p>
+</section></main>

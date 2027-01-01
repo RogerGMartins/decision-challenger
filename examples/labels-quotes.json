@@ -1,0 +1,10 @@
+{
+  "quantity": 1,
+  "deadline": 10,
+  "quotes": {
+    "A": {"minimum": 1, "capacity": 1, "days": 8, "unit": 460, "fixed": 20},
+    "B": {"minimum": 1, "capacity": 1, "days": 12, "unit": 350, "fixed": 0},
+    "C": {"minimum": 1, "capacity": 1, "days": 10, "unit": 410, "fixed": 30}
+  },
+  "proposal": {"B": 1}
+}

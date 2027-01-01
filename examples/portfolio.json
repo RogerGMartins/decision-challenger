@@ -1,0 +1,20 @@
+{
+  "terms": {
+    "projects": [
+      {"label": "Shelter map", "cost": 3, "hours": 3, "points": 7},
+      {"label": "Opening guide", "cost": 5, "hours": 2, "points": 9},
+      {"label": "Ticket desk signs", "cost": 4, "hours": 3, "points": 8},
+      {"label": "Wayfinding arrows", "cost": 4, "hours": 2, "points": 7},
+      {"label": "Large foyer display", "cost": 7, "hours": 2, "points": 12}
+    ],
+    "count": 2,
+    "budget": 8,
+    "hours": 5,
+    "exclude": "BD",
+    "rule": "pairs",
+    "pair": "CD",
+    "bonus": 5
+  },
+  "current": "AB",
+  "alternatives": ["BD", "AE", "CD"]
+}

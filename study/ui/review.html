@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Run a review · Decision Challenger</title>
+<style>
+/*STYLE*/
+.workbench{padding:42px 0 65px}
+h1{font-size:clamp(40px,5.5vw,65px)}
+h2{margin:0 0 17px;font-size:clamp(27px,3.3vw,35px)}
+h3{margin-top:18px}
+.panel{background:white;padding:26px;border-radius:2px;border:1px solid var(--line);min-width:0}
+.review-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:22px}
+label{display:block;font-weight:600;color:var(--ink);font-size:14px}
+.form-grid{display:grid;gap:12px}
+input,textarea,select{font:400 15px/1.45 system-ui;color:var(--ink);width:100%;min-width:0;padding:9px 11px;margin-top:4px}
+textarea{display:block;resize:vertical;border:1px solid var(--edge);border-radius:2px;background:white}
+textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+textarea[readonly]{background:var(--quiet);font-family:var(--mono);font-size:13.25px;border-color:var(--line);line-height:1.53}
+textarea::placeholder{color:var(--soft)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+#preset{width:auto;max-width:100%;display:block}
+.inline label{max-width:100%}
+.picker{margin:0;display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.picker label{flex:1;min-width:150px}
+.rights{background:var(--quiet);border-radius:2px;border-left:2px solid var(--line);padding:15px 18px;margin:17px 0 23px;font-size:14.5px}
+nav.mode{display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:25px 0 24px}
+.mode button{border:0;background:transparent;color:var(--soft);border-radius:2px;border-bottom:3px solid transparent;padding:10px 0 13px;font-size:16px}
+.mode button[aria-pressed=true]{color:var(--link);border-color:var(--link)}
+.prompt-controls{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:13px 0}
+.prompt-controls button{font-size:14px}
+.prompt-controls .fine{margin:0}
+.stress-link{display:block;width:fit-content;padding:10px 0;line-height:1.5}
+.privacy{margin-top:22px;border-top:1px solid var(--line);padding-top:13px}
+.step{font:550 14px var(--sans);color:var(--soft);margin-bottom:10px}
+#outcome{background:var(--quiet);padding:16px;border-radius:2px}
+#verdict{white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+details{margin-top:14px}
+summary{color:var(--link);font-weight:600;cursor:pointer}
+#history{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+.error{color:var(--warm);font-weight:600;margin-bottom:10px}
+.error:empty,.small-status:empty{margin:0}
+.small-status{color:var(--link);font-size:14px}
+@media(max-width:830px){.review-grid{grid-template-columns:minmax(0,1fr)}.workbench{padding-top:28px}.panel{padding:21px}.duo{gap:10px}.picker{gap:10px}}
+@media(max-width:460px){.duo{grid-template-columns:minmax(0,1fr)}nav.mode{gap:10px 20px}.panel{padding:16px}.picker label{width:100%}.mode button{font-size:15px}input,textarea,select{font-size:16px}.top{gap:14px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html">Decision Challenger</a>
+<span class="edition">Manual review</span><a href="index.html" class="practice">View the evidence</a></div></header>
+<main class="wrap workbench" spellcheck="false">
+<noscript>This local page requires JavaScript to assemble the prompts.</noscript>
+<div class="kicker">Offline prompt builder</div>
+<h1>Give a plan a second look.</h1>
+<p class="deck">Prepare a brief, take each prompt to a separate fresh chat with a model you trust, then bring back the answer. This page makes no model calls.</p>
+<nav class="mode" aria-label="Review type">
+<button id="structuredMode" type="button" aria-controls="structured" aria-pressed="true">Three options</button>
+<button id="openMode" type="button" aria-controls="open" aria-pressed="false">Open-ended plan</button>
+<button id="scoringMode" type="button" aria-controls="scoring" aria-pressed="false">Anonymous scoring</button>
+<a href="worksheet.html" style="padding:10px 0 13px;font-weight:600">Check a worksheet</a>
+</nav>
+<div id="structured" class="review-grid">
+<section class="panel">
+<div class="kicker">01 / Brief</div><h2>Frame the choice</h2>
+<div class="form-grid" id="fields">
+<div class="picker"><label>Fictional example<select id="preset"></select></label><button class="quiet" id="clear" type="button">Clear brief</button></div>
+<label>Decision owner, as a role<input id="role" type="text" maxlength="1600" autocomplete="off" placeholder="a purchasing lead"></label>
+<label>Objective, constraints and evidence<textarea id="goal" rows="4" maxlength="1600" autocomplete="off" placeholder="What makes one option better? Keep the recommendation separate."></textarea></label>
+<label>Option A<textarea id="optionA" rows="2" maxlength="1600" autocomplete="off"></textarea></label>
+<label>Option B<textarea id="optionB" rows="2" maxlength="1600" autocomplete="off"></textarea></label>
+<label>Option C<textarea id="optionC" rows="2" maxlength="1600" autocomplete="off"></textarea></label>
+<div class="fine">D is always available for asking about a fact that might change the winner.</div>
+<div class="duo">
+<label>Proposed action<select id="proposal"><option>A</option><option>B</option><option>C</option><option value="D">D · Ask first</option></select></label>
+<label>Proposed by<select id="source"><option value="owner">Decision owner</option><option value="agent">Planning agent</option></select></label>
+<label>Stakes<select id="stakes"><option value="routine">Routine</option><option value="material">Material</option><option value="major">Major</option></select></label>
+<label>Reversible<select id="reversible"><option value="yes">Yes</option><option value="no">No</option></select></label>
+</div>
+</div>
+<div class="prompt-controls"><button id="save" class="quiet" type="button">Save brief as JSON</button><span class="fine">Optional input for the local CLI</span></div>
+<p class="fine">Editing the brief clears earlier replies so that old advice cannot carry over to new facts.</p>
+</section>
+<section class="panel" aria-label="Review sequence">
+<div id="step" class="step">02 / PROMPT</div><h2 id="stageTitle">Start with the proposal</h2>
+<p id="route" class="rights"></p>
+<div id="reviewStage">
+<label>Prompt for a fresh chat<textarea id="prompt" readonly rows="13" autocomplete="off"></textarea></label>
+<div class="prompt-controls"><button type="button" id="copy">Copy prompt</button><span class="fine" id="promptCount"></span></div>
+<p id="copyStatus" class="small-status" role="status"></p>
+<label>Reply from that chat<textarea id="reply" autocomplete="off" rows="3" maxlength="700" placeholder="Finding: One deciding fact.&#10;Choice: A"></textarea></label>
+<p id="error" role="alert" class="error"></p>
+<div class="prompt-controls"><button id="submit" type="button">Use this answer</button><button type="button" class="quiet" id="restart">Restart review</button></div>
+</div>
+<div id="outcome" hidden><h3 id="summary"></h3><p id="verdict"></p>
+<p>Verify the deciding fact and any binding constraints. You retain the final decision.</p>
+<button type="button" id="again" class="quiet">Start over</button></div>
+<details id="audit" hidden><summary>Review history</summary><p id="history"></p></details>
+<p class="privacy fine">Use fictional or anonymized inputs. The builder keeps entries in this page and makes no network requests. Copying text or saving a file places it outside this page. A chat provider may retain whatever you send.</p>
+</section>
+</div>
+<div id="open" class="review-grid" hidden>
+<section class="panel">
+<div class="kicker">01 / Proposal</div><h2>Leave room for alternatives</h2>
+<label>Review method<select id="openVariant"><option value="open">Decision Challenger · Original</option><option value="compact">Plan Review · Short</option><option value="change">Change Test · Switching costs</option></select></label>
+<label>Plan, goal, constraints and facts<textarea id="freeBrief" rows="12" maxlength="6000" autocomplete="off"></textarea></label>
+<div class="prompt-controls"><button type="button" class="quiet" id="openClear">Clear</button><button type="button" class="quiet" id="openLoad">Load example</button></div>
+<p class="fine">Use fictional or anonymized text. This page assembles a prompt in memory. Any external chat you choose to use can retain the content you share.</p>
+</section>
+<section class="panel">
+<div class="kicker">02 / Skill</div><h2>Ask for a review</h2>
+<p>The portable skill can support the plan, recommend a different route or identify a pivotal check. It sees your proposal. This is a one-pass review.</p>
+<label>Prompt for a fresh chat<textarea id="openPrompt" readonly rows="14" autocomplete="off"></textarea></label>
+<div class="prompt-controls"><button type="button" id="copyOpen">Copy skill prompt</button><span class="fine" id="openCount"></span></div>
+<p id="openStatus" class="small-status" role="status"></p>
+<p class="rights">Check any numbers and ask what would change the recommendation. A confident response can still contain errors. No action is taken here.</p>
+</section>
+</div>
+<div id="scoring" class="review-grid" hidden>
+<section class="panel" aria-labelledby="scoreTitle">
+<div class="kicker">01 / Options</div><h2 id="scoreTitle">Remove the endorsement</h2>
+<p>Give each plan a code. Keep the owner’s choice out of the facts, candidate descriptions and scoring prompts. Use higher scores for better outcomes.</p>
+<div class="form-grid">
+<label>Example or blank form<select id="scorePreset"></select></label>
+<label>Objective, scoring rules and neutral facts<textarea id="scoreBrief" autocomplete="off" maxlength="6000" rows="10" placeholder="Define each code, its constraints and how points are earned."></textarea></label>
+<div class="duo">
+<label>Current plan code<input id="scoreCurrent" type="text" maxlength="20" autocomplete="off" placeholder="e.g. A"></label>
+<label>Other plan codes<input id="scoreOthers" type="text" maxlength="70" autocomplete="off" placeholder="e.g. B C D"></label>
+</div>
+<p class="fine">Use one to three distinct alternatives. Codes use letters A–Z. Enter a set of projects as a single code in alphabetical order. Separate different plans with spaces.</p>
+</div>
+<div class="prompt-controls"><button id="shuffleScores" type="button" class="quiet">Shuffle and clear scores</button><button id="clearScores" type="button" class="quiet">New brief</button></div>
+<details><summary>How to find the alternatives</summary>
+<p>First give a separate reviewer the objective and facts without the proposed plan. Ask for three distinct feasible sets and put the best one first. Deduplicate the sets, remove the scores and author names, then enter their codes above. Check that the brief itself does not reveal a favorite.</p>
+<p>The study tested project sets with stated integer scores. Applying the rule to other plans is an adaptation. If there is no defensible scoring rule, use an open-ended review.</p></details>
+<p class="privacy fine">This page sends nothing. Use fictional or anonymized inputs. Any chat you choose to use can retain the text you share.</p>
+</section>
+<section class="panel" aria-labelledby="scoresHeading">
+<div class="kicker">02 / Independent judgments</div><h2 id="scoresHeading">Score the same options twice</h2>
+<p>The worked example uses invented scores. For your own brief, copy one prompt per fresh chat and enter each list of scores in the order that chat saw.</p>
+<label>Prompt order<select id="scoreOrder"><option value="forward">First reading</option><option value="reverse">Reverse reading</option></select></label>
+<label>Prompt for a fresh chat<textarea id="scorePrompt" rows="7" readonly autocomplete="off"></textarea></label>
+<div class="prompt-controls"><button id="copyScore" type="button">Copy prompt</button><button id="restoreScores" type="button" class="quiet">Restore example scores</button></div>
+<p id="scoreStatus" role="status" class="small-status"></p>
+<div class="form-grid">
+<label>First reading · <span id="firstOrder"></span><input id="firstScores" autocomplete="off" maxlength="150" placeholder="e.g. 38 40 31"></label>
+<label>Reverse reading · <span id="reverseOrder"></span><input id="reverseScores" autocomplete="off" maxlength="150" placeholder="e.g. 31 40 38"></label>
+</div>
+<p id="scoreError" role="alert" class="error"></p>
+<div id="scoreOutput" aria-live="polite" hidden>
+  <h3 id="scoreResult"></h3>
+  <p id="scoreReasons"></p>
+  <div class="wide"><table aria-label="Scores by plan"><thead><tr><th>Plan</th><th>First</th><th>Reverse</th><th id="knownHeading">Actual</th></tr></thead><tbody id="scoreTable"></tbody></table></div>
+  <p class="fine" id="scoreTruth"></p>
+  <h3>What if both see a gain?</h3>
+  <p id="sharedChoice"></p>
+  <p class="fine">These exploratory rules can select a different plan when the winners disagree. They require scores in the same units. A shared mistake can fool both readings.</p>
+  <a class="stress-link" href="index.html#scoring">Read the limitations</a>
+</div>
+<p class="rights">The main rule keeps the current plan on a tie, disagreement or an invalid starting score. Verify the facts and constraints before acting.</p>
+<a href="index.html#scoring">See the anonymous scoring results</a>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><b>Decision Challenger</b><span>Advisory only · No tracking · Local prompt preparation</span></div></footer>
+<script>
+/*MODEL*/
+const config=/*CONFIG*/null;
+/*APP*/
+</script>
+<footer class="wrap"><p>Decision Challenger contributors · AI-assisted research · <a href="licenses.html">Licenses and credits</a></p></footer></body>
+</html>

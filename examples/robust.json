@@ -1,0 +1,25 @@
+{
+  "sheets": [
+    {
+      "quantity": 24,
+      "deadline": 4,
+      "change": 5,
+      "offers": {
+        "A": {"pack": 6, "low": 4, "max": 4, "day": 4, "price": 15, "freight": 4},
+        "B": {"pack": 8, "low": 3, "max": 3, "day": 3, "price": 15, "freight": 6},
+        "C": {"pack": 12, "low": 2, "max": 2, "day": 3, "price": 26, "freight": 0}
+      }
+    },
+    {
+      "quantity": 24,
+      "deadline": 4,
+      "change": 5,
+      "offers": {
+        "A": {"pack": 6, "low": 4, "max": 4, "day": 4, "price": 15, "freight": 4},
+        "B": {"pack": 8, "low": 3, "max": 3, "day": 3, "price": 20, "freight": 6},
+        "C": {"pack": 12, "low": 2, "max": 2, "day": 3, "price": 26, "freight": 0}
+      }
+    }
+  ],
+  "current": {"A": 4}
+}

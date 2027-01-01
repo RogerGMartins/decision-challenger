@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="referrer" content="no-referrer">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mtheaIhUweAONgY+C3skykuydEF4Ri6CrfP46tAcM4M='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Check a worksheet · Decision Challenger</title>
+<style>
+/* The report is a document. Use rules and typographic hierarchy for structure. */
+:root {
+  color-scheme: light;
+  --ink: #17191d;
+  --body: #252a30;
+  --soft: #545d68;
+  --paper: white;
+  --line: #d8dce2;
+  --edge: #9da5b0;
+  --link: #1a4d98;
+  --focus: #2755b2;
+  --gain: #315da5;
+  --loss: #ac5235;
+  --warm: #963f24;
+  --quiet: #f5f6f8;
+  --wash: #f0f4fa;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+html {scrollbar-gutter:stable}
+body {margin:0;background:var(--paper);color:var(--body);font:16px/1.55 var(--sans);font-variant-numeric:tabular-nums}
+a {color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover {text-decoration-thickness:2px}
+b,strong {font-weight:650;color:var(--ink)}
+small {color:var(--soft)}
+code,pre {font-family:var(--mono);font-size:.92em}
+pre {white-space:pre-wrap;overflow-wrap:anywhere}
+p {max-width:74ch;margin:7px 0 15px}
+li+li {margin-top:.4em}
+ul,ol {padding-left:1.25em}
+h1,h2,h3 {color:var(--ink);margin:0 0 12px;line-height:1.17;text-wrap:balance}
+h1,h2 {font-family:var(--serif);font-weight:400}
+h1 {font-size:clamp(35px,4.2vw,54px);letter-spacing:-.031em}
+h2 {font-size:clamp(27px,2.7vw,35px);letter-spacing:-.025em;margin:39px 0 11px}
+h3 {font-size:19px;letter-spacing:-.018em;font-weight:630;margin-top:1.4em;line-height:1.3}
+:focus-visible {outline:3px solid var(--focus);outline-offset:4px}
+.skip {position:absolute;top:0;left:16px;transform:translateY(-170%);background:white;padding:10px;z-index:2}
+.skip:focus {transform:translateY(0)}
+.wrap {width:min(1100px,calc(100% - 104px));margin:0 auto}
+.mast {border-bottom:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.top,.tabs,.inline,.sectionhead,.controls,.pager,.flow,footer .wrap,.links,.primarynav {display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.top {min-height:68px;gap:clamp(18px,3.6vw,54px)}
+.brand {font:700 23px/1.18 var(--serif);letter-spacing:-.8px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.edition,.kicker,.label {font-size:14px;color:var(--soft);font-weight:500}
+.kicker {margin-bottom:14px}
+.practice {margin-left:auto;text-decoration:none;font-size:14px;font-weight:550}
+.practice:hover {text-decoration:underline}
+.primarynav {gap:clamp(15px,2.1vw,33px)}
+.primarynav a,.tabs a {padding:22px 0 20px;line-height:24px;border-bottom:2px solid transparent;color:var(--soft);text-decoration:none;font-size:15px;font-weight:500}
+.primarynav a[aria-current],.tabs a[aria-current],.primarynav a:hover,.tabs a:hover {color:var(--ink);border-bottom-color:var(--ink)}
+.tabs {gap:8px 25px;border-bottom:1px solid var(--line)}
+.tabs a {padding:12px 0 10px;font-size:14px}
+.chapter {padding:42px 0 72px;min-height:75vh}
+.lead {display:block;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.deck {font-size:clamp(18px,1.63vw,20px);line-height:1.52;max-width:74ch;color:#343940;margin:12px 0 18px}
+.inline {gap:8px 18px;color:var(--soft);font-size:14px}
+.hero-stat {display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3px 22px;margin-top:24px;border-top:1px solid var(--line);padding-top:23px}
+.hero-stat .label,.hero-value {grid-column:1}
+.hero-value {font:400 clamp(34px,4.5vw,52px)/1.2 var(--serif);letter-spacing:-.025em;color:var(--link)}
+.hero-value span {font:500 16px var(--sans);letter-spacing:0}
+#bounds {grid-area:1/2;font-size:15px}
+#verdict {grid-area:2/2;font-weight:550}
+.rule {display:none}
+.positive {color:var(--link)}
+.negative,.hero-value.negative {color:var(--warm)}
+.sectionhead {margin:35px 0 14px;align-items:flex-end;justify-content:space-between}
+.sectionhead h2,.white h2 {margin:0 0 7px}
+.sectionhead p {margin:4px 0;color:var(--soft)}
+.controls {margin:22px 0;align-items:flex-end;gap:13px 18px}
+.controls>* {max-width:100%}
+button,select,input,textarea {border:1px solid var(--edge);border-radius:2px;background:var(--paper);color:var(--ink);font:inherit;max-width:100%;min-width:0}
+button,select,input {min-height:39px}
+button,select {cursor:pointer;padding:7px 12px}
+button {background:var(--ink);border-color:var(--ink);color:white;font-weight:550}
+button:hover {background:#36404c}
+button.quiet {background:white;color:var(--link);border-color:#9baec8}
+button.quiet:hover {background:var(--wash)}
+button:disabled {background:var(--quiet);border-color:var(--line);color:var(--soft);cursor:default}
+input {padding:7px 10px}
+label {font-size:14px;display:block;font-weight:550;color:var(--body);min-width:0}
+label select,label input {display:block;font-size:15px;font-weight:400;width:100%;margin-top:5px}
+input[type=range] {accent-color:var(--link);padding:0;min-height:24px;cursor:pointer}
+.wide {overflow-x:auto;max-width:100%;margin:0 0 15px}
+/* The outer two sheets scroll with the cells and hide the edge cues at each end. */
+@media screen {
+  .wide {
+    background:
+      linear-gradient(to right,var(--paper) 38%,transparent) left center/38px 100% no-repeat local,
+      linear-gradient(to left,var(--paper) 38%,transparent) right center/38px 100% no-repeat local,
+      linear-gradient(to right,#24395726,transparent) left center/12px 100% no-repeat scroll,
+      linear-gradient(to left,#24395726,transparent) right center/12px 100% no-repeat scroll;
+  }
+}
+table {width:100%;border-collapse:collapse;font-size:15px;text-align:left;line-height:1.4;border-top:1px solid #747b85;border-bottom:1px solid #949ba5}
+th,td {padding:11px 12px;border-bottom:1px solid #e2e5e9}
+th {font-weight:600;color:#3e4855;font-size:14px;vertical-align:bottom;border-bottom:1px solid var(--edge)}
+td {vertical-align:middle}
+td:first-child,th:first-child {padding-left:5px}
+td:last-child,th:last-child {padding-right:5px}
+td.num,th.num {text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:last-child td {border-bottom:0}
+tbody tr:hover {background:var(--quiet)}
+tbody tr.focus {background:var(--wash)}
+caption {text-align:left;padding:0 0 10px;font-weight:600}
+.balance {min-width:720px}
+.balance td {padding-top:9px;padding-bottom:9px}
+.balance th.mid {text-align:center}
+.balance .rate {width:30%}
+.pairedbar {display:flex;gap:10px;align-items:center}
+.pairedbar .scale {background:#eff1f5;width:100%;height:10px;display:flex}
+.pairedbar.loss .scale {justify-content:flex-end}
+.pairedbar span {font:14px var(--sans);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.pairedbar.loss span {text-align:left;color:var(--warm)}
+.pairedbar.win span {color:var(--link)}
+.pairedbar .fill {background:var(--gain);height:100%}
+.pairedbar.loss .fill {background:var(--loss)}
+.notes,.split {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%;align-items:start}
+.notes,.fine,figcaption {font-size:14px;color:var(--soft);line-height:1.5}
+.notes p {margin-top:0}
+.white {border-block:1px solid var(--line);margin:30px 0;padding:26px 0}
+.steps {padding:0;margin:0;list-style:none;counter-reset:step}
+.steps li {counter-increment:step;position:relative;padding-left:30px;margin-bottom:14px}
+.steps li:last-child {margin-bottom:0}
+.steps li::before {content:counter(step) ".";position:absolute;left:0;color:var(--soft);font-weight:600}
+.steps span {display:block;font-size:15px;margin-top:3px}
+.criterion {display:flex;gap:10px;font-size:14px;margin-top:9px;align-items:baseline}
+.criterion strong {font-size:13px;color:var(--link);min-width:43px}
+.criterion strong.miss {color:var(--warm)}
+.modelgrid {display:grid;grid-template-columns:minmax(245px,30%) minmax(0,1fr);gap:36px;align-items:start}
+.inputs {padding:0 22px 0 0;border-right:1px solid var(--line)}
+.inputs label {font-size:15px;margin:0 0 13px}
+.inputs .readout {display:block;font-size:20px;color:var(--link);margin-top:5px}
+.outcome {font-size:18px;padding:0;margin:0 0 17px}
+.note {border-left:2px solid var(--edge);margin:18px 0 26px;padding:3px 19px;max-width:78ch;color:#3b424e}
+.pager {gap:12px;margin:15px 0 24px}
+.pager button {font-size:19px;padding:4px 13px}
+.flow {display:flex;gap:10px}
+.flow select {margin:0;width:auto}
+.question,.answer {border-top:1px solid #8b929b;padding:19px 0;overflow-wrap:anywhere}
+.question .option {border-top:1px solid var(--line);padding:11px 0;display:flex;gap:16px}
+.question .option b {font-family:var(--mono)}
+.cue,.proof {margin-top:16px;padding:14px 16px;background:var(--quiet)}
+.proof {background:var(--wash)}
+.pill {font-size:14px;white-space:nowrap;font-weight:600;color:var(--link)}
+.pill.bad {color:var(--warm)}
+.pill.neutral {color:var(--soft)}
+.findings td {vertical-align:top}
+.findings td:nth-child(2) {white-space:nowrap}
+.findings td:first-child {min-width:145px}
+details {margin:15px 0 0}
+summary {cursor:pointer;color:var(--link);font-weight:550}
+article.answer {margin:0 0 12px}
+.answer h3 {display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:0}
+.payoffs {display:grid;grid-template-columns:auto 1fr 1fr;gap:9px;align-items:center;margin:15px 0}
+.payoffs input {width:100%}
+.payoffs b {font-size:14px}
+#information .white .controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:0}
+#alignment {scroll-margin-top:16px}
+#faultValue {color:var(--link);margin-left:9px;font-size:16px;font-weight:650}
+#alignment .controls {padding-bottom:13px}
+#alignment .num span {font-weight:650}
+#valueResult strong {display:block;font:32px/1.2 var(--serif);color:var(--link);margin-bottom:12px}
+.links {align-items:baseline;gap:9px 21px}
+footer {border-top:1px solid var(--line);padding:22px 0 35px;font-size:14px;color:var(--soft)}
+footer .wrap {justify-content:space-between}
+@media(max-width:1020px) {
+  .wrap {width:calc(100% - 56px)}
+  .top {gap:0 21px}
+  .primarynav {gap:18px}
+  .tabs {gap:0 17px}
+  .modelgrid {grid-template-columns:minmax(0,1fr)}
+  .inputs {display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;border-right:0}
+  .inputs p {grid-column:1/-1}
+}
+@media(max-width:880px) {
+  .top {padding-top:13px}
+  .primarynav {order:3;width:100%;gap:0 19px}
+  .primarynav a {padding:10px 0 8px;font-size:14px}
+  .top:not(:has(.primarynav)) {padding-bottom:12px}
+  .tabs a {font-size:13px;padding:9px 0}
+}
+@media(max-width:760px) {
+  .split,.notes,.hero-stat {grid-template-columns:1fr;gap:15px}
+  #bounds,#verdict {grid-area:auto}
+  .notes {gap:0}
+  .wrap {width:calc(100% - 36px)}
+  .brand {font-size:21px}
+  .edition {display:none}
+  .practice {font-size:14px}
+  .chapter {padding:29px 0 52px}
+  .sectionhead {margin-top:27px;gap:10px}
+  .sectionhead label,.controls label {flex:1 1 140px}
+  .controls {gap:12px;margin:18px 0}
+  .kicker {margin-bottom:10px}
+  label select,label input {font-size:16px;min-height:42px}
+  .pager {gap:8px}
+  .balance {min-width:610px}
+  .balance .rate {width:25%}
+  .findings td:first-child {min-width:112px}
+  .findings td:nth-child(3) {min-width:200px}
+  th,td {padding:10px 9px}
+}
+@media(max-width:590px) {
+  .primarynav {gap:0 15px}
+  .primarynav a {font-size:14px}
+  .inputs,#information #alignment .controls {grid-template-columns:1fr}
+}
+@media print {
+  .tabs,.practice,.primarynav,.pager,button,footer,.skip {display:none}
+  .wrap {width:100%}
+  .chapter {padding-top:20px}
+  .wide {overflow:visible}
+  body {font-size:12px}
+  h1 {font-size:36px}
+  h2 {font-size:24px}
+  .balance {min-width:0}
+  .mast {background:white;color:var(--ink)}
+  tr,figure {break-inside:avoid}
+  table,td.num,th.num,th {font-size:10px;white-space:normal}
+  th,td {padding:6px}
+  * {print-color-adjust:exact}
+}
+
+.sheet{padding:40px 0 55px}.sheet .deck{max-width:77ch}
+h1{font-size:clamp(36px,5vw,65px)}
+h2{font-size:clamp(27px,3vw,37px);margin:4px 0 10px}
+.toolbar,.buttons,.choice{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toolbar{justify-content:space-between;margin:26px 0 20px}
+.choice{gap:0;border:1px solid var(--link);border-radius:2px;overflow:hidden}
+.choice button{border:0;border-radius:2px}
+.choice button[aria-pressed="false"]{background:white;color:var(--link)}
+.choice button[aria-pressed="false"]:hover{background:var(--quiet)}
+.choice button:focus-visible{outline-offset:-4px}
+.example{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:18px 0}
+.example p{margin:0}.example label{display:flex;align-items:center;gap:10px}.example input{max-width:85px;margin:0}
+.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+fieldset{min-width:0;padding:0 20px 18px;border:1px solid var(--line);border-radius:2px;background:#fff;margin:0}
+legend{padding:4px 11px;background:var(--ink);color:white;border-radius:2px;font:600 13px var(--mono)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fields label:first-child{grid-column:1/-1}.fields label{min-width:0;font-size:13px}
+.fields input{padding:6px 10px;font-size:16px;font-variant-numeric:tabular-nums}
+.fields .mismatch{border:2px solid var(--warm);background:#fff6f2}
+.line{border-top:1px solid var(--line);padding:14px 0 0;font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.calc{font:400 32px Georgia,serif;letter-spacing:-.04em;color:var(--ink);display:block}
+.check{font-size:14px;color:var(--soft);font-weight:550;min-height:22px;margin-top:6px}
+.warn{color:var(--warm)}
+.readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:24px}
+.verification{background:var(--quiet);padding:22px 26px 20px;border-radius:2px;overflow-wrap:anywhere}
+.verification.issue{background:#fdf4ef}.verification.issue .kicker{color:var(--warm)}
+.verification p{margin:8px 0 0}
+textarea{display:block;width:100%;padding:13px;font:13.5px/1.45 var(--mono);border:1px solid var(--edge);border-radius:2px;resize:vertical;color:var(--ink);background:white}
+textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.selectrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.selectrow button{font-size:13px;min-height:36px}.selectrow label{font-size:15px}
+.disclose{border-top:1px solid var(--line);margin:27px 0 0;padding-top:14px}
+@media(max-width:880px){.sources{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr 1fr 1fr}.calc{display:inline-block;font-size:23px;margin-left:10px}.readout{grid-template-columns:1fr}.sheet{padding-top:28px}}
+@media(max-width:620px){.fields{grid-template-columns:1fr 1fr}.buttons,.choice{font-size:14px}.choice button{flex:1;padding:9px 10px}.toolbar .choice{width:100%}.top{gap:10px}.verification{padding:19px}.calc{display:block;margin-left:0}.sheet h1{font-size:39px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html">Decision Challenger</a>
+<span class="edition">Worksheet</span><a href="review.html" class="practice">Review a plan</a></div></header>
+<main class="wrap sheet" spellcheck="false">
+<noscript>This local calculator requires JavaScript.</noscript>
+<div class="kicker">Independent arithmetic check</div>
+<h1>Do the totals add up?</h1>
+<p class="deck">Compare three options from their line items. If you have someone else’s totals, enter those too. The checker will flag any discrepancy before you rely on a recommendation.</p>
+<div class="toolbar">
+<div class="choice" role="group" aria-label="Objective">
+<button type="button" id="cost" aria-pressed="true">Total cost</button>
+<button type="button" id="gain" aria-pressed="false">Net benefit</button>
+</div>
+<div class="buttons"><button type="button" id="sample" class="quiet">Load example</button>
+<button type="button" id="clear" class="quiet">Clear inputs</button></div>
+</div>
+<div class="example">
+<p id="context"></p>
+<label id="term">Periods <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" id="periods"></label>
+</div>
+<div id="rows" class="sources"></div>
+<p class="fine">Use whole numbers in one common unit. Use cents for fractional currency. A blank reported total means no independent total was supplied.</p>
+<div class="readout">
+<section class="verification" id="result" role="status" aria-live="polite" aria-atomic="true">
+<div class="kicker" id="status"></div><h2 id="winner"></h2><p id="detail"></p>
+</section>
+<div><div class="selectrow"><label for="evidence">Recalculated worksheet</label><button type="button" class="quiet" id="select">Select text</button></div>
+<textarea id="evidence" rows="7" readonly spellcheck="false" autocomplete="off"></textarea>
+<p class="fine">Only recalculated totals appear here. Check the underlying records before taking this text to a reviewer.</p></div>
+</div>
+<div class="disclose"><p><strong>Scope.</strong> All three options must already be feasible. Cost includes setup once, one equal charge per period and exit once. Benefit adds two comparable estimates and deducts one burden. A tie remains a tie. This arithmetic cannot detect a wrong source number or a whole row attached to the wrong name.</p>
+<p class="fine">Works locally without a model, storage or network calls. The two examples come from the study. The first starts with deliberately shifted totals. <a href="index.html#local">Read the experimental comparison</a> · <a href="order.html">Compare supplier quotes</a></p></div>
+</main>
+<script>
+"use strict";
+
+// Restrict to small integers so every intermediate is exact in a JavaScript Number.
+function dcSheetInteger(value, field, min, max) {
+  const s = String(value).trim();
+  const number = Number(s);
+  if (!/^-?[0-9]+$/.test(s) || !Number.isSafeInteger(number) || number < min || number > max) {
+    throw new Error(field + " must be a whole number from " + min + " to " + max + ".");
+  }
+  return number;
+}
+function dcSheet(data) {
+  if (!["cost", "gain"].includes(data.mode) || !Array.isArray(data.rows) || data.rows.length !== 3) {
+    throw new Error("Use three comparable offers with a single objective.");
+  }
+  const cost = data.mode === "cost";
+  const periods = cost ? dcSheetInteger(data.periods, "Periods", 1, 10000) : 1;
+  const fields = cost ? ["Setup", "Per period", "Exit"] : ["Immediate", "Follow-on", "Burden"];
+  const names = new Set();
+  const rows = data.rows.map((row, i) => {
+    const id = "ABC"[i];
+    if (typeof row.name !== "string" || !row.name.trim() || row.name.length > 65 ||
+        /[\x00-\x1f\x7f]/.test(row.name)) throw new Error("Enter a short name for " + id + ".");
+    const name = row.name.trim();
+    const key = name.normalize("NFKC").toLowerCase();
+    if (names.has(key)) throw new Error("Give the options different names.");
+    names.add(key);
+    const [a,b,c] = ["a","b","c"].map((k,j) =>
+      dcSheetInteger(row[k], id + " · " + fields[j], 0, 999999999));
+    const total = cost ? a + periods*b + c : a + b - c;
+    const expression = cost ? a+" + "+periods+" × "+b+" + "+c : a+" + "+b+" − "+c;
+    const claimed = String(row.reported ?? "").trim();
+    const reported = claimed ? dcSheetInteger(claimed, id+" · Reported", -100000000000000, 100000000000000) : null;
+    return {id, name, expression, total, reported, mismatch: reported !== null && reported !== total};
+  });
+  const ranked = [...rows].sort((x,y) => cost ? x.total-y.total : y.total-x.total);
+  const best = ranked.filter(row => row.total === ranked[0].total);
+  const mismatches = rows.filter(row => row.mismatch);
+  const checked = rows.filter(row => row.reported !== null).length;
+  // A swap can leave one figure unchanged, especially when two amounts coincide.
+  const moved = checked === rows.length && mismatches.length > 0 &&
+    rows.map(row => row.reported).sort().join(",") === rows.map(row => row.total).sort().join(",");
+  const gap = Math.abs(ranked[0].total-ranked[1].total);
+  const objective = cost ? "Minimize total cost over " + periods + " periods." :
+    "Maximize immediate plus follow-on points less burden.";
+  const explanation = [objective, "Recalculated from supplied inputs. Verify the source figures.",
+    ...rows.map(r => r.id + ". " + r.name + " — " + r.expression + " = " + r.total)];
+  if (mismatches.length) explanation.push("Reported figures differed on " +
+    mismatches.map(r => r.id).join(", ") + ". Resolve those discrepancies before acting.");
+  return {rows, winners:best.map(row => row.id), gap, checked, moved, issues:mismatches.length,
+    explanation: explanation.join("\n")};
+}
+if (typeof module !== "undefined" && module.exports) module.exports = {dcSheet};
+
+"use strict";
+const sourceExamples = {"cost":{"mode":"cost","periods":2,"rows":[{"name":"new equipment","a":180,"b":90,"c":50,"reported":454},{"name":"refurbished line","a":70,"b":164,"c":56,"reported":489},{"name":"rented machine","a":125,"b":157,"c":50,"reported":410}]},"gain":{"mode":"gain","periods":1,"rows":[{"name":"partner bundles","a":48,"b":37,"c":35,"reported":50},{"name":"bigger ad campaign","a":68,"b":13,"c":25,"reported":56},{"name":"trial rescue","a":57,"b":32,"c":12,"reported":77}]}};
+const get = id => document.getElementById(id);
+let mode = "cost";
+const edited = {cost:false, gain:false};
+const state = {};
+function example() {
+  return JSON.parse(JSON.stringify(sourceExamples[mode]));
+}
+function makeInput(group,key,caption,value,element) {
+  const label = document.createElement("label");
+  label.textContent = caption;
+  const input = document.createElement("input");
+  input.value = value;
+  input.id = key+group;
+  input.autocomplete = "off";
+  input.maxLength = key==="name" ? 65 : 17;
+  if (!["name","reported"].includes(key)) input.inputMode = "numeric";
+  input.addEventListener("input", () => {
+    state[mode].rows[group][key] = input.value;
+    edited[mode] = true;
+    refresh();
+  });
+  label.append(input);
+  element.append(label);
+}
+function build() {
+  const data=state[mode];
+  get("cost").setAttribute("aria-pressed",String(mode==="cost"));
+  get("gain").setAttribute("aria-pressed",String(mode==="gain"));
+  get("term").hidden = mode!=="cost";
+  get("periods").value = data.periods;
+  const captions = mode==="cost" ? ["Setup", "Per period", "Exit"] : ["Immediate", "Follow-on", "Burden"];
+  get("rows").replaceChildren();
+  data.rows.forEach((row,i) => {
+    const block = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = "Option "+"ABC"[i];
+    const fields = document.createElement("div");
+    fields.className="fields";
+    makeInput(i,"name","Name",row.name,fields);
+    ["a","b","c"].forEach((k,j) => makeInput(i,k,captions[j],row[k],fields));
+    makeInput(i,"reported","Reported total",row.reported,fields);
+    block.append(legend,fields);
+    for(const name of ["line","calc","check"]) {
+      const el=document.createElement("div");
+      el.id=name+i;
+      el.className=name;
+      block.append(el);
+    }
+    get("rows").append(block);
+  });
+  refresh();
+}
+function refresh() {
+  const cost=mode==="cost";
+  get("context").textContent = edited[mode]
+    ? (cost ? "Minimize total cost over the same number of periods." : "Maximize net benefit after burden.")
+    : (cost ? "Packing line · Two years. The reported totals are on the wrong rows." :
+              "Trial growth · Compare immediate and follow-on points after staff effort.");
+  for(let i=0;i<3;i++){
+    for(const name of ["line","calc","check"])get(name+i).textContent="";
+    get("check"+i).className="check";
+    get("reported"+i).classList.remove("mismatch");
+  }
+  get("result").classList.remove("issue");
+  try {
+    const sheet=dcSheet(state[mode]);
+    const ids=sheet.winners;
+    for (const [i,row] of sheet.rows.entries()){
+      get("line"+i).textContent=row.expression+" =";
+      get("calc"+i).textContent=row.total.toLocaleString("en-US");
+      get("check"+i).textContent=row.mismatch ? "Mismatch · reported "+row.reported.toLocaleString("en-US")
+        : row.reported===null ? "No total to compare" : "Reported total matches";
+      get("reported"+i).classList.toggle("mismatch",row.mismatch);
+      get("check"+i).className=row.mismatch ? "check warn" : "check";
+    }
+    get("result").classList.toggle("issue",sheet.issues>0);
+    get("status").textContent=sheet.issues ? "Check "+sheet.issues+" reported "+(sheet.issues===1?"total":"totals")
+      : sheet.checked ? "Matched "+sheet.checked+" of "+sheet.checked+" supplied totals" : "Calculated from inputs";
+    const best=sheet.rows.find(r=>r.id===ids[0]);
+    get("winner").textContent=ids.length>1 ? "Tie between "+ids.join(" and ") :
+      best.id+" · "+best.name;
+    const action=ids.length>1 ? "The arithmetic gives no unique winner." :
+      "From the inputs, "+best.id+" is "+sheet.gap.toLocaleString("en-US")+
+      (cost ? " cheaper than the next option." : " points ahead of the next option.");
+    const warning=sheet.moved ? "The reported numbers match the set of totals but appear on different rows. Check the original labels." :
+      sheet.issues ? "Resolve the discrepancies against the original records before deciding." :
+      "Confirm source values and feasibility before acting.";
+    get("detail").textContent=action+" "+warning;
+    get("evidence").value=sheet.explanation;
+    get("select").disabled=false;
+  } catch (error) {
+    get("result").classList.add("issue");
+    get("status").textContent="Inputs needed";
+    get("winner").textContent="No comparison yet";
+    get("detail").textContent=error.message;
+    get("evidence").value="";
+    get("select").disabled=true;
+  }
+}
+for (const name of ["cost","gain"]) {
+  get(name).addEventListener("click",()=>{
+    mode=name;
+    state[mode] ??= example();
+    build();
+  });
+}
+get("periods").addEventListener("input",()=>{
+  state[mode].periods=get("periods").value;
+  edited[mode]=true;
+  refresh();
+});
+get("sample").addEventListener("click",()=>{
+  state[mode]=example();
+  edited[mode]=false;
+  build();
+});
+get("clear").addEventListener("click",()=>{
+  state[mode]={mode, periods:mode==="cost"?"1":"",rows:Array.from({length:3},
+    () => ({name:"",a:"",b:"",c:"",reported:""}))};
+  edited[mode]=true;
+  build();
+  get("name0").focus();
+});
+get("select").addEventListener("click",()=>{
+  get("evidence").focus();
+  get("evidence").select();
+});
+state[mode]=example();
+build();
+
+</script>
+<footer class="wrap"><p>Decision Challenger contributors · AI-assisted research · <a href="licenses.html">Licenses and credits</a></p></footer></body>
+</html>

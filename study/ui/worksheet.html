@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Check a worksheet · Decision Challenger</title>
+<style>
+/*STYLE*/
+.sheet{padding:40px 0 55px}.sheet .deck{max-width:77ch}
+h1{font-size:clamp(36px,5vw,65px)}
+h2{font-size:clamp(27px,3vw,37px);margin:4px 0 10px}
+.toolbar,.buttons,.choice{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.toolbar{justify-content:space-between;margin:26px 0 20px}
+.choice{gap:0;border:1px solid var(--link);border-radius:2px;overflow:hidden}
+.choice button{border:0;border-radius:2px}
+.choice button[aria-pressed="false"]{background:white;color:var(--link)}
+.choice button[aria-pressed="false"]:hover{background:var(--quiet)}
+.choice button:focus-visible{outline-offset:-4px}
+.example{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin:18px 0}
+.example p{margin:0}.example label{display:flex;align-items:center;gap:10px}.example input{max-width:85px;margin:0}
+.sources{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+fieldset{min-width:0;padding:0 20px 18px;border:1px solid var(--line);border-radius:2px;background:#fff;margin:0}
+legend{padding:4px 11px;background:var(--ink);color:white;border-radius:2px;font:600 13px var(--mono)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.fields label:first-child{grid-column:1/-1}.fields label{min-width:0;font-size:13px}
+.fields input{padding:6px 10px;font-size:16px;font-variant-numeric:tabular-nums}
+.fields .mismatch{border:2px solid var(--warm);background:#fff6f2}
+.line{border-top:1px solid var(--line);padding:14px 0 0;font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.calc{font:400 32px Georgia,serif;letter-spacing:-.04em;color:var(--ink);display:block}
+.check{font-size:14px;color:var(--soft);font-weight:550;min-height:22px;margin-top:6px}
+.warn{color:var(--warm)}
+.readout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:24px}
+.verification{background:var(--quiet);padding:22px 26px 20px;border-radius:2px;overflow-wrap:anywhere}
+.verification.issue{background:#fdf4ef}.verification.issue .kicker{color:var(--warm)}
+.verification p{margin:8px 0 0}
+textarea{display:block;width:100%;padding:13px;font:13.5px/1.45 var(--mono);border:1px solid var(--edge);border-radius:2px;resize:vertical;color:var(--ink);background:white}
+textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.selectrow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.selectrow button{font-size:13px;min-height:36px}.selectrow label{font-size:15px}
+.disclose{border-top:1px solid var(--line);margin:27px 0 0;padding-top:14px}
+@media(max-width:880px){.sources{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr 1fr 1fr}.calc{display:inline-block;font-size:23px;margin-left:10px}.readout{grid-template-columns:1fr}.sheet{padding-top:28px}}
+@media(max-width:620px){.fields{grid-template-columns:1fr 1fr}.buttons,.choice{font-size:14px}.choice button{flex:1;padding:9px 10px}.toolbar .choice{width:100%}.top{gap:10px}.verification{padding:19px}.calc{display:block;margin-left:0}.sheet h1{font-size:39px}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="wrap top"><a class="brand" href="index.html">Decision Challenger</a>
+<span class="edition">Worksheet</span><a href="review.html" class="practice">Review a plan</a></div></header>
+<main class="wrap sheet" spellcheck="false">
+<noscript>This local calculator requires JavaScript.</noscript>
+<div class="kicker">Independent arithmetic check</div>
+<h1>Do the totals add up?</h1>
+<p class="deck">Compare three options from their line items. If you have someone else’s totals, enter those too. The checker will flag any discrepancy before you rely on a recommendation.</p>
+<div class="toolbar">
+<div class="choice" role="group" aria-label="Objective">
+<button type="button" id="cost" aria-pressed="true">Total cost</button>
+<button type="button" id="gain" aria-pressed="false">Net benefit</button>
+</div>
+<div class="buttons"><button type="button" id="sample" class="quiet">Load example</button>
+<button type="button" id="clear" class="quiet">Clear inputs</button></div>
+</div>
+<div class="example">
+<p id="context"></p>
+<label id="term">Periods <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" id="periods"></label>
+</div>
+<div id="rows" class="sources"></div>
+<p class="fine">Use whole numbers in one common unit. Use cents for fractional currency. A blank reported total means no independent total was supplied.</p>
+<div class="readout">
+<section class="verification" id="result" role="status" aria-live="polite" aria-atomic="true">
+<div class="kicker" id="status"></div><h2 id="winner"></h2><p id="detail"></p>
+</section>
+<div><div class="selectrow"><label for="evidence">Recalculated worksheet</label><button type="button" class="quiet" id="select">Select text</button></div>
+<textarea id="evidence" rows="7" readonly spellcheck="false" autocomplete="off"></textarea>
+<p class="fine">Only recalculated totals appear here. Check the underlying records before taking this text to a reviewer.</p></div>
+</div>
+<div class="disclose"><p><strong>Scope.</strong> All three options must already be feasible. Cost includes setup once, one equal charge per period and exit once. Benefit adds two comparable estimates and deducts one burden. A tie remains a tie. This arithmetic cannot detect a wrong source number or a whole row attached to the wrong name.</p>
+<p class="fine">Works locally without a model, storage or network calls. The two examples come from the study. The first starts with deliberately shifted totals. <a href="index.html#local">Read the experimental comparison</a> · <a href="order.html">Compare supplier quotes</a></p></div>
+</main>
+<script>
+/*MODEL*/
+/*UI*/
+</script>
+<footer class="wrap"><p>Decision Challenger contributors · AI-assisted research · <a href="licenses.html">Licenses and credits</a></p></footer></body>
+</html>

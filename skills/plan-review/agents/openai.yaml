@@ -1,0 +1,6 @@
+interface:
+  display_name: "Plan Review"
+  short_description: "Look for a feasible improvement before changing plans"
+  default_prompt: "Use $plan-review to compare this proposal with its strongest feasible alternative."
+policy:
+  allow_implicit_invocation: false

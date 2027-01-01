@@ -1,0 +1,78 @@
+"""Eight fictional decision owners. Role, goal and choices change together."""
+
+# Each family gets its own decision, with three plausible routes.
+FAMILIES = ("delivery", "ownership", "upside", "resilience", "evidence", "uncertainty")
+CONTEXTS = {
+    "founder": (
+        "a subscription product founder",
+        ("launch a trial flow", "built-in tour", "hosted walkthrough", "guided calls"),
+        ("run billing", "in-house module", "payment platform", "reseller service"),
+        ("grow paid accounts", "bigger ad campaign", "partner bundles", "trial rescue"),
+        ("set a pricing strategy", "flat plan", "metered plan", "tiered offer"),
+        ("choose an acquisition channel", "search ads", "industry newsletter", "event booth"),
+        ("test a retention investment", "loyalty credits", "coaching calls", "team features"),
+    ),
+    "engineer": (
+        "a platform engineering lead",
+        ("replace the build queue", "hosted runners", "on-site pool", "hybrid queue"),
+        ("operate a metrics stack", "managed telemetry", "self-hosted stack", "vendor gateway"),
+        ("free up developer time", "parallel builds", "test selection", "better diagnostics"),
+        ("plan a traffic migration", "batch switch", "gradual cutover", "dual routing"),
+        ("select a test service", "remote test lab", "device farm", "emulator service"),
+        ("reduce deployment stalls", "caching", "a queue redesign", "smaller artifacts"),
+    ),
+    "buyer": (
+        "a purchasing manager for a small manufacturer",
+        ("source a packaging run", "local press", "regional printer", "wholesale catalog"),
+        ("equip a packing line", "rented machine", "refurbished line", "new equipment"),
+        ("improve supplier terms", "bulk order", "flexible call-off", "shared shipment"),
+        ("secure materials", "single contract", "dual sourcing", "buffer stock"),
+        ("choose a parts supplier", "nearby plant", "cooperative mill", "national wholesaler"),
+        ("replace a labeling process", "print station", "outsourcing", "preprinted rolls"),
+    ),
+    "charity": (
+        "a nonprofit program director",
+        ("open a community workshop", "shared hall", "library room", "mobile studio"),
+        ("provide meeting space", "community lease", "partner venue", "portable pavilion"),
+        ("bring in more volunteers", "local radio", "referral drive", "open house"),
+        ("keep activities running", "fixed site", "rotating sites", "remote sessions"),
+        ("fund a literacy partner", "reading circle", "tutoring hub", "mobile library"),
+        ("expand community participation", "weekend drop-ins", "peer hosts", "evening series"),
+    ),
+    "operations": (
+        "a distribution operations planner",
+        ("add a dispatch point", "micro depot", "partner yard", "mobile unit"),
+        ("run a returns channel", "central warehouse", "retail counter", "external hub"),
+        ("increase completed orders", "longer shifts", "route grouping", "pickup points"),
+        ("prepare for variable demand", "fixed crew", "flex shifts", "overflow partner"),
+        ("assign a delivery contract", "bike network", "parcel service", "regional fleet"),
+        ("cut missed deliveries", "address checks", "arrival alerts", "locker access"),
+    ),
+    "teacher": (
+        "a vocational course coordinator",
+        ("prepare a practical lab", "rented kits", "shared equipment", "virtual bench"),
+        ("offer course materials", "print bundles", "digital library", "open course pack"),
+        ("improve course completion", "study groups", "practice quizzes", "office hours"),
+        ("organize assessment sessions", "classroom", "mixed delivery", "home kit"),
+        ("choose a placement partner", "studio network", "training center", "makerspace"),
+        ("boost learner engagement", "live demos", "peer projects", "guided practice"),
+    ),
+    "freelancer": (
+        "an independent illustrator",
+        ("deliver an exhibition print run", "art printer", "studio collective", "gallery service"),
+        ("maintain an online portfolio", "template host", "custom site", "portfolio network"),
+        ("grow repeat commissions", "portfolio ads", "past-client previews", "agency showcase"),
+        ("schedule next season's work", "one large retainer", "mixed commissions", "licensing"),
+        ("select a sales partner", "print shop", "online marketplace", "studio fair"),
+        ("improve studio output", "new brushes", "workflow templates", "assistant time"),
+    ),
+    "household": (
+        "a household organizer",
+        ("arrange a move", "van rental", "moving crew", "container service"),
+        ("provide home internet", "fiber line", "cable plan", "wireless service"),
+        ("free up time at home", "meal prep", "a delivery pass", "shared errands"),
+        ("plan the weekly commute", "rail pass", "shared rides", "mixed travel"),
+        ("pick a storage provider", "local lockers", "warehouse service", "shared garage"),
+        ("plan a more usable home office", "used furniture", "lighting upgrade", "room divider"),
+    ),
+}

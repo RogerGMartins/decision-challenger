@@ -1,0 +1,9 @@
+# Blinded grading of the matched field situations
+
+For each of the 72 [questions](field.md), shuffle ten held-out replies from the five methods and two authors, one reference answer and one deliberately inconsistent answer. The inconsistent control uses the correct initial label followed by the deciding explanation for a different ending of the same situation. It tests whether grading checks the rationale. Grade every reply twice in separate contexts with GPT-6 Luna and GPT-6.3 Astra. Neither authored responses here.
+
+Each grader receives batches of eight items with no repeated situation, no author or prompt labels and its own order. Give the grader the full question, expected action and pivotal comparison, an example of a material error and the candidate response. Collect two flags for whether the answer makes the decisive comparison and whether it contains a material error. See [the exact rubric](ratings.py).
+
+A strict pass requires the right initial action, both graders accepting the deciding point, and neither reporting a material error. Missing ratings count as failures. Show favorable bounds as well if grades are missing. Controls never enter the response denominator. Report inter-grader agreement on pass or fail, Cohen's kappa, and the control rates separately. If either grader accepts fewer than 60 of 72 correct controls or more than 12 of 72 wrong controls, flag the strict results as unreliable. The controls are easily identifiable in some cases. Both graders come from the same provider. This does not establish that a human evaluator would agree.
+
+There are 216 scheduled calls and 1,728 requested ratings including controls. A rejected invocation is represented by missing responses with no fabricated model output or usage. This is an exploratory study. No significance test is claimed.
